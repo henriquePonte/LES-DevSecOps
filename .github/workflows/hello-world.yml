@@ -1,0 +1,40 @@
+name: Hello World
+
+on:
+  push:
+    branches:
+      - main
+      - feature/github-actions
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Generate message
+        run: echo "Hello, DevSecOps!" > message.txt
+
+      - name: Upload message
+        uses: actions/upload-artifact@v6
+        with:
+          name: hello-message
+          path: message.txt
+
+  report:
+    runs-on: ubuntu-latest
+    needs: hello
+
+    steps:
+      - name: Download message
+        uses: actions/download-artifact@v7
+        with:
+          name: hello-message
+
+      - name: Display message
+        run: cat message.txt
