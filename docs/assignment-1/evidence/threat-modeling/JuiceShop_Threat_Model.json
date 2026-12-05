@@ -1,0 +1,1028 @@
+{
+  "version": "2.3.0",
+  "summary": {
+    "title": "Juice Shop Secure Pipeline",
+    "owner": "Leonardo Flórido",
+    "description": "Threat model of OWASP Juice Shop running as a Docker container on a developer workstation (bound to 127.0.0.1:3000), accessed by a customer through a web browser. Scope covers the user, browser, Juice Shop application and its database inside the Docker container trust boundary. Threats are classified with STRIDE and mapped to the OWASP Top 10 2025.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "version": "2.3.0",
+        "title": "Juice Shop Data Flow",
+        "description": "User, browser, Juice Shop application and database with the Docker container trust boundary.",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "diagramType": "STRIDE",
+        "id": 0,
+        "cells": [
+          {
+            "position": {
+              "x": 470,
+              "y": 110
+            },
+            "size": {
+              "width": 560,
+              "height": 300
+            },
+            "attrs": {
+              "label": {
+                "text": "Docker Container Boundary"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "9de33f27-b769-5fa6-8ef5-6ed52c57e683",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Docker Container Boundary",
+              "description": "Juice Shop container (bkimminich/juice-shop) published only on 127.0.0.1:3000. Everything inside runs in the container; the user and browser are outside it.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 0,
+              "y": 220
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer / User"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "3ad8e4f6-2bef-5366-9e0d-9b1cbaa58463"
+                },
+                {
+                  "group": "right",
+                  "id": "fb767b02-b11f-510b-ae8e-e6a27c8776fd"
+                },
+                {
+                  "group": "bottom",
+                  "id": "2d5bfd82-456a-5470-bf1a-0e3ca33fa56c"
+                },
+                {
+                  "group": "left",
+                  "id": "b39088cd-99f7-517f-a991-72d740a542ce"
+                }
+              ]
+            },
+            "id": "a7b24734-7ab8-58f8-aa3c-192c89958bf4",
+            "data": {
+              "name": "Customer / User",
+              "description": "Customer of the online shop (anonymous visitor or registered user, including admin).",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Account impersonation (credential stuffing / brute force)",
+                  "type": "Spoofing",
+                  "description": "OWASP A07:2025 Authentication Failures. An attacker impersonates a customer or the admin by brute-forcing or credential-stuffing the login endpoint (/rest/user/login). Juice Shop has no rate limiting or lockout and accepts weak passwords (e.g. admin123), so accounts can be taken over.",
+                  "mitigation": "Rate-limit and temporarily lock out repeated failed logins; enforce a strong password policy and check passwords against breached-password lists; offer/require MFA (TOTP) for privileged accounts; alert on anomalous login patterns.",
+                  "modelType": "STRIDE",
+                  "id": "02c032b1-4a13-5f08-83cc-8931892ad1ea",
+                  "number": 1,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 210
+            },
+            "size": {
+              "width": 100,
+              "height": 100
+            },
+            "attrs": {
+              "text": {
+                "text": "Web Browser"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 2,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "acc2ce48-5ab5-5536-a20f-4f13b49ac35b"
+                },
+                {
+                  "group": "right",
+                  "id": "fecab6dd-5251-5fd6-a022-78e0a327f487"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b2829ef4-0d71-504e-be8d-0b7d224bf6f1"
+                },
+                {
+                  "group": "left",
+                  "id": "a1c0527c-66e1-54e0-96fe-fa9fb47ad67d"
+                }
+              ]
+            },
+            "id": "8448e2d2-c892-5abb-8722-104a02fd062f",
+            "data": {
+              "name": "Web Browser",
+              "description": "Runs the Angular single-page application served by Juice Shop.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Cross-site scripting (XSS) steals session token",
+                  "type": "Tampering",
+                  "description": "OWASP A05:2025 Injection. Malicious script injected via the search field (DOM/reflected XSS) or product reviews / user data (stored XSS) runs in the victim's browser. Because the JWT is kept in localStorage, the script can read it and hijack the session or perform actions as the user.",
+                  "mitigation": "Context-aware output encoding; never bypass Angular's sanitizer (bypassSecurityTrustHtml); validate input server-side; deploy a strict Content-Security-Policy; store the session token in an HttpOnly, Secure, SameSite cookie instead of localStorage.",
+                  "modelType": "STRIDE",
+                  "id": "d27db797-640d-5b58-8380-986b55a5bc0d",
+                  "number": 2,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 540,
+              "y": 200
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop\nApplication"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 3,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f2317c15-a50b-5d24-b3f7-fd53a5529e2a"
+                },
+                {
+                  "group": "right",
+                  "id": "f032f32a-5be4-5d20-8d2c-efe77d4473e3"
+                },
+                {
+                  "group": "bottom",
+                  "id": "bedaaf24-bcc4-5eb1-a483-9b975553534f"
+                },
+                {
+                  "group": "left",
+                  "id": "65c8b645-9827-583a-b436-c3fe5fa46e6f"
+                }
+              ]
+            },
+            "id": "e3bc8cc1-821d-5e98-8851-7fb9ddc53237",
+            "data": {
+              "name": "Juice Shop\nApplication",
+              "description": "Node.js / Express REST API and web server of OWASP Juice Shop.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Critical",
+                  "title": "SQL injection in login and product search",
+                  "type": "Tampering",
+                  "description": "OWASP A05:2025 Injection. The login and product search endpoints build SQL queries by string concatenation. Input such as ' OR 1=1-- bypasses authentication (log in as admin) and UNION queries dump the whole database, including user credentials.",
+                  "mitigation": "Use parameterised queries / the ORM's bound parameters everywhere; validate and length-limit input; run the app with a least-privileged DB account; add SAST and DAST (e.g. Semgrep, ZAP) to the pipeline to catch injection early.",
+                  "modelType": "STRIDE",
+                  "id": "6437c877-e8ff-5895-842d-a5f34b657529",
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Privilege escalation to administrator",
+                  "type": "Elevation of privilege",
+                  "description": "OWASP A01:2025 Broken Access Control. Authorisation is enforced mostly in the Angular client: the hidden /#/administration page is reachable, and the registration API accepts a user-supplied role field, so a normal user can become admin.",
+                  "mitigation": "Enforce role-based access control on the server for every endpoint (deny by default); ignore client-supplied role/privilege fields (allow-list bindable properties); add authorisation tests.",
+                  "modelType": "STRIDE",
+                  "id": "d3e0b021-26d4-521c-aa53-c564f23cbdf1",
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Missing audit logging of security events",
+                  "type": "Repudiation",
+                  "description": "OWASP A09:2025 Security Logging and Alerting Failures. Logins, failed logins, admin actions and order/basket changes are not recorded in a tamper-evident log, so a user or attacker can deny their actions and incidents cannot be investigated.",
+                  "mitigation": "Log authentication and authorisation events and high-value transactions with user, timestamp and source IP; ship logs to a central, append-only store outside the container; alert on suspicious patterns.",
+                  "modelType": "STRIDE",
+                  "id": "dcdf9b12-41fd-5915-a628-6aa1ac67a33b",
+                  "number": 6,
+                  "score": ""
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Denial of service via resource exhaustion",
+                  "type": "Denial of service",
+                  "description": "OWASP A10:2025 Mishandling of Exceptional Conditions. Unthrottled requests, very large or malicious file uploads (e.g. zip bombs, XXE in XML uploads) or inputs that trigger unhandled errors can exhaust CPU/memory or crash the single container, making the shop unavailable.",
+                  "mitigation": "Rate limiting; request/upload size limits and file-type validation; disable XML external entities; central error handling that fails safely; container CPU/memory limits and a restart policy with health checks.",
+                  "modelType": "STRIDE",
+                  "id": "ffe008a6-cc31-55da-8db9-843f9d43c0ed",
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Vulnerable or misconfigured container image",
+                  "type": "Elevation of privilege",
+                  "description": "OWASP A03:2025 Software Supply Chain Failures / A02:2025 Security Misconfiguration. The service uses the unpinned image bkimminich/juice-shop:latest with many npm dependencies; a vulnerable or tampered image or package, combined with a container running with excessive privileges, lets an attacker break out of the application and abuse the Docker host.",
+                  "mitigation": "Pin the image by version/digest and verify its provenance; scan the image and dependencies in CI (Trivy, npm audit, Dependabot); run as a non-root user with a read-only filesystem, dropped capabilities and no-new-privileges; keep the port bound to 127.0.0.1.",
+                  "modelType": "STRIDE",
+                  "id": "c650a57c-7fb7-59d5-b586-84a66f8e5025",
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "handlesCardPayment": true,
+              "handlesGoodsOrServices": true,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 830,
+              "y": 220
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop\nDatabase"
+              },
+              "topLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 4,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "cef09a74-5db1-5269-b8f2-a203d2e52a0f"
+                },
+                {
+                  "group": "right",
+                  "id": "070c2500-5b07-56b7-a3a7-6e59d53c091b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a5550b3f-cf3c-59e4-8295-15b8c0eada34"
+                },
+                {
+                  "group": "left",
+                  "id": "5d7fff8f-021e-542a-8944-ded9d1eba2c3"
+                }
+              ]
+            },
+            "id": "957550c7-d9cd-5f73-9606-4a47877116b3",
+            "data": {
+              "name": "Juice Shop\nDatabase",
+              "description": "SQLite database (users, products, baskets, orders) plus MarsDB for reviews.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Unauthorized access to customer data",
+                  "type": "Information disclosure",
+                  "description": "OWASP A01:2025 Broken Access Control / A04:2025 Cryptographic Failures. Insecure direct object references (e.g. /rest/basket/{id}) expose other users' baskets and orders, and passwords are stored as unsalted MD5 hashes, so any data leak lets attackers crack credentials quickly.",
+                  "mitigation": "Check object ownership on every request (object-level authorisation); hash passwords with bcrypt/Argon2 and a per-user salt; encrypt sensitive data at rest; restrict DB file permissions to the app user; minimise data returned by APIs.",
+                  "modelType": "STRIDE",
+                  "id": "35455bbc-0bb2-5b8f-bd16-5a5004520e75",
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesInventory": true
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 5,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "User requests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "User requests",
+              "description": "User interactions: browsing, login, search, basket, checkout.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "b17b2cfa-9d9c-5c5e-a561-41a46fd01ba2",
+            "source": {
+              "cell": "a7b24734-7ab8-58f8-aa3c-192c89958bf4"
+            },
+            "target": {
+              "cell": "8448e2d2-c892-5abb-8722-104a02fd062f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 6,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTP requests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP requests",
+              "description": "REST/HTTP requests to http://localhost:3000 carrying credentials and the JWT.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Interception or tampering of HTTP traffic (MITM)",
+                  "type": "Information disclosure",
+                  "description": "OWASP A04:2025 Cryptographic Failures. Requests and responses (credentials, JWT, personal and payment data) travel over plain HTTP. An attacker on the same network path can read or modify them. Risk is reduced while the app is bound to 127.0.0.1, but grows as soon as it is exposed.",
+                  "mitigation": "Terminate TLS (HTTPS) in front of the app, e.g. a reverse proxy with a valid certificate; redirect HTTP to HTTPS and send HSTS; mark cookies Secure; keep the port bound to localhost in development.",
+                  "modelType": "STRIDE",
+                  "id": "d1e9f4f4-1af6-5c8b-b8dc-a48905724509",
+                  "number": 3,
+                  "score": ""
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f7a4ffdb-8989-5217-89c3-b689829ad813",
+            "source": {
+              "cell": "8448e2d2-c892-5abb-8722-104a02fd062f"
+            },
+            "target": {
+              "cell": "e3bc8cc1-821d-5e98-8851-7fb9ddc53237"
+            },
+            "vertices": [
+              {
+                "x": 475,
+                "y": 190
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 7,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "HTTP responses",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP responses",
+              "description": "HTML/JS assets and JSON responses, including personal data.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "d1fa96f8-5f7d-5d87-bd4d-6b0da330d0f7",
+            "source": {
+              "cell": "e3bc8cc1-821d-5e98-8851-7fb9ddc53237"
+            },
+            "target": {
+              "cell": "8448e2d2-c892-5abb-8722-104a02fd062f"
+            },
+            "vertices": [
+              {
+                "x": 475,
+                "y": 330
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 8,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Read/write operations",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read/write operations",
+              "description": "SQL queries issued by the application (Sequelize / raw queries).",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "53c272c6-1a0c-50f1-94a2-00cf4ac10caf",
+            "source": {
+              "cell": "e3bc8cc1-821d-5e98-8851-7fb9ddc53237"
+            },
+            "target": {
+              "cell": "957550c7-d9cd-5f73-9606-4a47877116b3"
+            },
+            "vertices": [
+              {
+                "x": 745,
+                "y": 195
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 9,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Retrieved data",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Retrieved data",
+              "description": "Query results returned to the application.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "58ac90ea-fa3f-5276-a018-b1216da95359",
+            "source": {
+              "cell": "957550c7-d9cd-5f73-9606-4a47877116b3"
+            },
+            "target": {
+              "cell": "e3bc8cc1-821d-5e98-8851-7fb9ddc53237"
+            },
+            "vertices": [
+              {
+                "x": 745,
+                "y": 325
+              }
+            ]
+          },
+          {
+            "position": {
+              "x": 0,
+              "y": 20
+            },
+            "size": {
+              "width": 420,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Juice Shop Secure Pipeline\nLocal Docker deployment (127.0.0.1:3000)"
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "zIndex": 10,
+            "id": "dad97f84-4536-53e0-a8a9-f922c1b88ca3",
+            "data": {
+              "type": "tm.Text",
+              "name": "Juice Shop Secure Pipeline\nLocal Docker deployment (127.0.0.1:3000)",
+              "hasOpenThreats": false
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 9
+  }
+}
