@@ -70,3 +70,6 @@ config/*.yml
 # Misc
 .playwright-mcp/
 cypress/screenshots/
+
+# Threat Dragon local secrets (never commit)
+threat-dragon/config.env
