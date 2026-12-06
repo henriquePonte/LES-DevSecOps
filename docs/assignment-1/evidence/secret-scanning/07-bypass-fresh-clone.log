@@ -1,0 +1,18 @@
+$ git clone --quiet --local --branch feature/secret-scanning "<path-to>/LES-DevSecOps" fresh-clone
+$ ls .git/hooks/pre-commit
+ls: .git/hooks/pre-commit: No such file or directory
+$ cat .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+$ echo 'AWS_ACCESS_KEY_ID = "AKIAQWERTYUIOPASDFGH"' > test-secret.txt
+$ git add test-secret.txt
+$ git commit -m "test: fake secret (fresh clone)"
+[feature/secret-scanning 3c52f3d7a] test: fake secret (fresh clone)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test-secret.txt
+[exit code: 0]
+$ git log --oneline -1
+3c52f3d7a test: fake secret (fresh clone)

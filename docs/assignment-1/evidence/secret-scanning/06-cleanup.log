@@ -1,0 +1,8 @@
+$ git rm --cached test-secret.txt
+rm 'test-secret.txt'
+$ rm test-secret.txt
+$ git status --short
+$ git log --all --oneline -- test-secret.txt
+(no output: test-secret.txt never entered the history)
+$ git log --oneline -1
+0521cf2f3 feat: Testing gitleaks functionalities

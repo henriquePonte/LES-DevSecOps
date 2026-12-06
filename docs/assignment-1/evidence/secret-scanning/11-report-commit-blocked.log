@@ -1,0 +1,49 @@
+$ git add .gitignore docs/assignment-1/secret-scanning.md docs/assignment-1/evidence/secret-scanning
+$ git commit -m "docs: add Phase 3 pre-commit secret scanning (Gitleaks)"
+Detect hardcoded secrets.................................................Failed
+- hook id: gitleaks
+- exit code: 1
+
+○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.984184
+File:        docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log
+Line:        2
+Fingerprint: docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log:aws-access-token:2
+
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED"' > test-secret.txt
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.984184
+File:        docs/assignment-1/evidence/secret-scanning/07-bypass-fresh-clone.log
+Line:        10
+Fingerprint: docs/assignment-1/evidence/secret-scanning/07-bypass-fresh-clone.log:aws-access-token:10
+
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED"' > test-secret.txt
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.984184
+File:        docs/assignment-1/evidence/secret-scanning/09-bypass-skip-env.log
+Line:        1
+Fingerprint: docs/assignment-1/evidence/secret-scanning/09-bypass-skip-env.log:aws-access-token:1
+
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED"' > test-secret.txt
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.984184
+File:        docs/assignment-1/evidence/secret-scanning/08-bypass-no-verify.log
+Line:        3
+Fingerprint: docs/assignment-1/evidence/secret-scanning/08-bypass-no-verify.log:aws-access-token:3
+
+11:02AM INF 0 commits scanned.
+11:02AM INF scanned ~20591 bytes (20.59 KB) in 35.8ms
+11:02AM WRN leaks found: 4
+
+[exit code: 1]

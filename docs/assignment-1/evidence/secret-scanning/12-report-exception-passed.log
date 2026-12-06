@@ -1,0 +1,14 @@
+$ cat .gitleaksignore
+# Reviewed Gitleaks exceptions. One fingerprint per finding: file:rule-id:line
+# Every entry needs a reason, an owner and a date.
+
+# Fake AWS key from the exercise statement, printed by cat/echo in the Phase 3 evidence logs.
+# Test data, not a real credential. Owner: João Afonso Simões. Date: 2026-12-06.
+docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log:aws-access-token:2
+docs/assignment-1/evidence/secret-scanning/07-bypass-fresh-clone.log:aws-access-token:10
+docs/assignment-1/evidence/secret-scanning/08-bypass-no-verify.log:aws-access-token:3
+docs/assignment-1/evidence/secret-scanning/09-bypass-skip-env.log:aws-access-token:1
+$ git add .gitleaksignore
+$ pre-commit run gitleaks
+Detect hardcoded secrets.................................................Passed
+[exit code: 0]
