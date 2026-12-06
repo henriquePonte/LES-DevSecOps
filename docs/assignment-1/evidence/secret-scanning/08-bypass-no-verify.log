@@ -1,0 +1,35 @@
+$ pre-commit install
+pre-commit installed at .git/hooks/pre-commit
+$ echo 'AWS_ACCESS_KEY_ID = "AKIAQWERTYUIOPASDFGH"' > test-secret.txt
+$ git add test-secret.txt
+$ git commit -m "test: fake secret"
+Detect hardcoded secrets.................................................Failed
+- hook id: gitleaks
+- exit code: 1
+
+○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     ...WS_ACCESS_KEY_ID = "REDACTED
+Secret:      REDACTED
+RuleID:      aws-access-token
+Entropy:     3.984184
+File:        test-secret.txt
+Line:        1
+Fingerprint: test-secret.txt:aws-access-token:1
+
+10:56AM INF 0 commits scanned.
+10:56AM INF scanned ~43 bytes (43 bytes) in 27.3ms
+10:56AM WRN leaks found: 1
+
+[exit code: 1]
+$ git commit --no-verify -m "test: fake secret (--no-verify)"
+[feature/secret-scanning 4867bf62e] test: fake secret (--no-verify)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test-secret.txt
+[exit code: 0]
+$ git log --oneline -1
+4867bf62e test: fake secret (--no-verify)

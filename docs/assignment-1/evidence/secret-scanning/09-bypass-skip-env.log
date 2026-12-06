@@ -1,0 +1,10 @@
+$ echo 'AWS_ACCESS_KEY_ID = "AKIAQWERTYUIOPASDFGH"' > test-secret.txt
+$ git add test-secret.txt
+$ SKIP=gitleaks git commit -m "test: fake secret (SKIP)"
+Detect hardcoded secrets................................................Skipped
+[feature/secret-scanning 44a6719d8] test: fake secret (SKIP)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test-secret.txt
+[exit code: 0]
+$ git log --oneline -1
+44a6719d8 test: fake secret (SKIP)

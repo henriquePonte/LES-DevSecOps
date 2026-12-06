@@ -1,0 +1,8 @@
+$ gitleaks git --pre-commit --staged --verbose --log-level debug   # binary built by pre-commit (v8.28.0)
+10:55AM DBG using stdlib regex engine
+10:55AM DBG no gitleaks config found in path .gitleaks.toml, using default gitleaks config
+10:55AM DBG executing: /usr/bin/git -C . diff -U0 --no-ext-diff --staged .
+10:55AM INF 0 commits scanned.
+10:55AM DBG Note: this number might be smaller than expected due to commits with no additions
+10:55AM INF scanned ~43 bytes (43 bytes) in 27.5ms
+10:55AM INF no leaks found

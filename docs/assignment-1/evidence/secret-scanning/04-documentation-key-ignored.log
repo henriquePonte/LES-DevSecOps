@@ -1,0 +1,6 @@
+$ cat test-secret.txt
+AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+$ git add test-secret.txt
+$ pre-commit run gitleaks
+Detect hardcoded secrets.................................................Passed
+[exit code: 0]

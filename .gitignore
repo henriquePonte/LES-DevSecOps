@@ -73,3 +73,6 @@ cypress/screenshots/
 
 # Threat Dragon local secrets (never commit)
 threat-dragon/config.env
+
+# Assignment evidence: terminal logs are kept on purpose
+!docs/**/evidence/**/*.log
