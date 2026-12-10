@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/github-actions
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,7 +19,10 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Generate message
-        run: echo "Hello, DevSecOps!" > message.txt
+        run: echo "Hello, world! Triggered by ${{ github.actor }} on ${{ github.sha }}" > message.txt
+
+      - name: Display message
+        run: cat message.txt
 
       - name: Upload message
         uses: actions/upload-artifact@v6
@@ -37,4 +41,6 @@ jobs:
           name: hello-message
 
       - name: Display message
-        run: cat message.txt
+        run: |
+          echo "This job ran after hello"
+          cat message.txt
