@@ -1,0 +1,63 @@
+# Job 'build', step 'Checkout repository'
+2026-12-10T15:06:36.9379705Z ##[group]Run actions/checkout@v4
+2026-12-10T15:06:36.9381370Z with:
+2026-12-10T15:06:36.9382365Z   repository: henriquePonte/LES-DevSecOps
+2026-12-10T15:06:36.9388028Z   token: ***
+2026-12-10T15:06:36.9389045Z   ssh-strict: true
+2026-12-10T15:06:36.9389934Z   ssh-user: git
+2026-12-10T15:06:36.9390910Z   persist-credentials: true
+2026-12-10T15:06:36.9391881Z   clean: true
+2026-12-10T15:06:36.9392788Z   sparse-checkout-cone-mode: true
+2026-12-10T15:06:36.9393839Z   fetch-depth: 1
+2026-12-10T15:06:36.9394716Z   fetch-tags: false
+2026-12-10T15:06:36.9395737Z   show-progress: true
+2026-12-10T15:06:36.9396643Z   lfs: false
+2026-12-10T15:06:36.9397744Z   submodules: false
+2026-12-10T15:06:36.9398716Z   set-safe-directory: true
+2026-12-10T15:06:36.9399682Z   allow-unsafe-pr-checkout: false
+2026-12-10T15:06:36.9401130Z ##[endgroup]
+...
+2026-12-10T15:06:37.5051399Z ##[group]Fetching the repository
+2026-12-10T15:06:37.5061544Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f92ce77535c88ec208c4981913eb8b218b6f8538:refs/remotes/origin/main
+2026-12-10T15:06:38.7036690Z From https://github.com/henriquePonte/LES-DevSecOps
+2026-12-10T15:06:38.7039070Z  * [new ref]         f92ce77535c88ec208c4981913eb8b218b6f8538 -> origin/main
+2026-12-10T15:06:38.7047048Z ##[endgroup]
+2026-12-10T15:06:38.7048199Z ##[group]Determining the checkout info
+2026-12-10T15:06:38.7049631Z ##[endgroup]
+2026-12-10T15:06:38.7055734Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T15:06:38.7120995Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T15:06:38.7157320Z ##[group]Checking out the ref
+2026-12-10T15:06:38.7163299Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-10T15:06:38.8860587Z Switched to a new branch 'main'
+2026-12-10T15:06:38.8866453Z branch 'main' set up to track 'origin/main'.
+2026-12-10T15:06:38.8881724Z ##[endgroup]
+
+# Job 'build', step 'Build the Docker image' (start and end)
+2026-12-10T15:06:44.9321134Z ##[group]Run docker/build-push-action@v5
+2026-12-10T15:06:44.9321477Z with:
+2026-12-10T15:06:44.9321689Z   context: .
+2026-12-10T15:06:44.9321904Z   push: false
+2026-12-10T15:06:44.9322133Z   tags: juice-shop-image:latest
+2026-12-10T15:06:44.9322398Z   load: false
+2026-12-10T15:06:44.9322603Z   no-cache: false
+2026-12-10T15:06:44.9322818Z   pull: false
+2026-12-10T15:06:44.9325401Z   github-token: ***
+...
+2026-12-10T15:06:47.0951782Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+2026-12-10T15:06:47.0964957Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+...
+2026-12-10T15:09:01.5965249Z #24 DONE 62.7s
+2026-12-10T15:09:01.5965483Z 
+2026-12-10T15:09:01.5965685Z #25 [installer 17/17] RUN npm run sbom
+2026-12-10T15:09:01.7080980Z #25 0.263 
+2026-12-10T15:09:01.7082036Z #25 0.263 > juice-shop@20.5.0 sbom
+2026-12-10T15:09:01.7083355Z #25 0.263 > cyclonedx-npm --omit=dev --output-format=JSON --output-file=bom.json
+2026-12-10T15:09:01.7084099Z #25 0.263 
+2026-12-10T15:09:03.2909851Z #25 DONE 1.8s
+2026-12-10T15:09:05.7212586Z 
+2026-12-10T15:09:05.7213608Z #26 [stage-1 3/3] COPY --from=installer --chown=65532:0 /juice-shop .
+2026-12-10T15:09:08.5020610Z #26 DONE 2.8s
+2026-12-10T15:09:08.5357992Z 
+2026-12-10T15:09:08.5358308Z #27 resolving provenance for metadata file
+2026-12-10T15:09:08.5358943Z #27 DONE 0.0s
+2026-12-10T15:09:08.5360300Z WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load
