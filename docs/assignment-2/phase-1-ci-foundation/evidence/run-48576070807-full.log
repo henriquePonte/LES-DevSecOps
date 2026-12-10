@@ -1,0 +1,1444 @@
+build	Set up job	﻿2026-12-10T15:06:35.3155260Z Current runner version: '2.338.2'
+build	Set up job	2026-12-10T15:06:35.3184432Z ##[group]Runner Image Provisioner
+build	Set up job	2026-12-10T15:06:35.3185635Z Hosted Compute Agent
+build	Set up job	2026-12-10T15:06:35.3186283Z Version: 20261111.635
+build	Set up job	2026-12-10T15:06:35.3187230Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build	Set up job	2026-12-10T15:06:35.3188115Z Build Date: 2026-11-11T01:49:01Z
+build	Set up job	2026-12-10T15:06:35.3188806Z Worker ID: {2fd06e51-3429-41dd-8f41-371e05608c2e}
+build	Set up job	2026-12-10T15:06:35.3189670Z Region: westus
+build	Set up job	2026-12-10T15:06:35.3190231Z Cloud: Azure
+build	Set up job	2026-12-10T15:06:35.3190818Z ##[endgroup]
+build	Set up job	2026-12-10T15:06:35.3192402Z ##[group]Operating System
+build	Set up job	2026-12-10T15:06:35.3193086Z Ubuntu
+build	Set up job	2026-12-10T15:06:35.3193745Z 26.04.1
+build	Set up job	2026-12-10T15:06:35.3194319Z LTS
+build	Set up job	2026-12-10T15:06:35.3194890Z ##[endgroup]
+build	Set up job	2026-12-10T15:06:35.3195482Z ##[group]Runner Image
+build	Set up job	2026-12-10T15:06:35.3196108Z Image: ubuntu-26.04
+build	Set up job	2026-12-10T15:06:35.3197025Z Version: 20261129.15.1
+build	Set up job	2026-12-10T15:06:35.3198217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+build	Set up job	2026-12-10T15:06:35.3200049Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+build	Set up job	2026-12-10T15:06:35.3201025Z ##[endgroup]
+build	Set up job	2026-12-10T15:06:35.3202279Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-10T15:06:35.3204552Z Contents: read
+build	Set up job	2026-12-10T15:06:35.3205281Z Metadata: read
+build	Set up job	2026-12-10T15:06:35.3205846Z ##[endgroup]
+build	Set up job	2026-12-10T15:06:35.3208887Z Secret source: Actions
+build	Set up job	2026-12-10T15:06:35.3210029Z Cache mode: write
+build	Set up job	2026-12-10T15:06:35.3210748Z Prepare workflow directory
+build	Set up job	2026-12-10T15:06:35.3593440Z Prepare all required actions
+build	Set up job	2026-12-10T15:06:35.3648084Z Getting action download info
+build	Set up job	2026-12-10T15:06:35.8254047Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build	Set up job	2026-12-10T15:06:35.9330444Z Download action repository 'docker/setup-buildx-action@v3' (SHA:8d2750c68a42422c14e847fe6c8ac0403b4cbd6f)
+build	Set up job	2026-12-10T15:06:36.3311432Z Download action repository 'docker/build-push-action@v5' (SHA:ca052bb54ab0790a636c9b5f226502c73d547a25)
+build	Set up job	2026-12-10T15:06:36.8232469Z Complete job name: build
+build	Checkout repository	﻿2026-12-10T15:06:36.9379705Z ##[group]Run actions/checkout@v4
+build	Checkout repository	2026-12-10T15:06:36.9381370Z with:
+build	Checkout repository	2026-12-10T15:06:36.9382365Z   repository: henriquePonte/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:36.9388028Z   token: ***
+build	Checkout repository	2026-12-10T15:06:36.9389045Z   ssh-strict: true
+build	Checkout repository	2026-12-10T15:06:36.9389934Z   ssh-user: git
+build	Checkout repository	2026-12-10T15:06:36.9390910Z   persist-credentials: true
+build	Checkout repository	2026-12-10T15:06:36.9391881Z   clean: true
+build	Checkout repository	2026-12-10T15:06:36.9392788Z   sparse-checkout-cone-mode: true
+build	Checkout repository	2026-12-10T15:06:36.9393839Z   fetch-depth: 1
+build	Checkout repository	2026-12-10T15:06:36.9394716Z   fetch-tags: false
+build	Checkout repository	2026-12-10T15:06:36.9395737Z   show-progress: true
+build	Checkout repository	2026-12-10T15:06:36.9396643Z   lfs: false
+build	Checkout repository	2026-12-10T15:06:36.9397744Z   submodules: false
+build	Checkout repository	2026-12-10T15:06:36.9398716Z   set-safe-directory: true
+build	Checkout repository	2026-12-10T15:06:36.9399682Z   allow-unsafe-pr-checkout: false
+build	Checkout repository	2026-12-10T15:06:36.9401130Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:37.2901045Z Syncing repository: henriquePonte/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:37.2905745Z ##[group]Getting Git version info
+build	Checkout repository	2026-12-10T15:06:37.2908645Z Working directory is '/home/runner/work/LES-DevSecOps/LES-DevSecOps'
+build	Checkout repository	2026-12-10T15:06:37.2911766Z [command]/usr/bin/git version
+build	Checkout repository	2026-12-10T15:06:37.2954171Z git version 2.56.1
+build	Checkout repository	2026-12-10T15:06:37.2981452Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:37.2999519Z Temporarily overriding HOME='/home/runner/work/_temp/935fb23d-2ea5-4608-be49-8bb738e496b2' before making global git config changes
+build	Checkout repository	2026-12-10T15:06:37.3003744Z Adding repository directory to the temporary git global config as a safe directory
+build	Checkout repository	2026-12-10T15:06:37.3007960Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/LES-DevSecOps/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:37.3158978Z Deleting the contents of '/home/runner/work/LES-DevSecOps/LES-DevSecOps'
+build	Checkout repository	2026-12-10T15:06:37.3163784Z ##[group]Initializing the repository
+build	Checkout repository	2026-12-10T15:06:37.3170812Z [command]/usr/bin/git init /home/runner/work/LES-DevSecOps/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:37.3325230Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Checkout repository	2026-12-10T15:06:37.3329699Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Checkout repository	2026-12-10T15:06:37.3333067Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Checkout repository	2026-12-10T15:06:37.3335608Z hint: call:
+build	Checkout repository	2026-12-10T15:06:37.3337670Z hint:
+build	Checkout repository	2026-12-10T15:06:37.3339721Z hint: 	git config --global init.defaultBranch <name>
+build	Checkout repository	2026-12-10T15:06:37.3341911Z hint:
+build	Checkout repository	2026-12-10T15:06:37.3344142Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Checkout repository	2026-12-10T15:06:37.3349304Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Checkout repository	2026-12-10T15:06:37.3351812Z hint:
+build	Checkout repository	2026-12-10T15:06:37.3354075Z hint: 	git branch -m <name>
+build	Checkout repository	2026-12-10T15:06:37.3355948Z hint:
+build	Checkout repository	2026-12-10T15:06:37.3358598Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Checkout repository	2026-12-10T15:06:37.3361992Z Initialized empty Git repository in /home/runner/work/LES-DevSecOps/LES-DevSecOps/.git/
+build	Checkout repository	2026-12-10T15:06:37.3367091Z [command]/usr/bin/git remote add origin https://github.com/henriquePonte/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:37.3456666Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:37.3459351Z ##[group]Disabling automatic garbage collection
+build	Checkout repository	2026-12-10T15:06:37.3464476Z [command]/usr/bin/git config --local gc.auto 0
+build	Checkout repository	2026-12-10T15:06:37.3515319Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:37.3519567Z ##[group]Setting up auth
+build	Checkout repository	2026-12-10T15:06:37.3522091Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Checkout repository	2026-12-10T15:06:37.3593165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Checkout repository	2026-12-10T15:06:37.4234206Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Checkout repository	2026-12-10T15:06:37.4282397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Checkout repository	2026-12-10T15:06:37.4642656Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Checkout repository	2026-12-10T15:06:37.4692809Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Checkout repository	2026-12-10T15:06:37.4998344Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Checkout repository	2026-12-10T15:06:37.5048255Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:37.5051399Z ##[group]Fetching the repository
+build	Checkout repository	2026-12-10T15:06:37.5061544Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f92ce77535c88ec208c4981913eb8b218b6f8538:refs/remotes/origin/main
+build	Checkout repository	2026-12-10T15:06:38.7036690Z From https://github.com/henriquePonte/LES-DevSecOps
+build	Checkout repository	2026-12-10T15:06:38.7039070Z  * [new ref]         f92ce77535c88ec208c4981913eb8b218b6f8538 -> origin/main
+build	Checkout repository	2026-12-10T15:06:38.7047048Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:38.7048199Z ##[group]Determining the checkout info
+build	Checkout repository	2026-12-10T15:06:38.7049631Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:38.7055734Z [command]/usr/bin/git sparse-checkout disable
+build	Checkout repository	2026-12-10T15:06:38.7120995Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Checkout repository	2026-12-10T15:06:38.7157320Z ##[group]Checking out the ref
+build	Checkout repository	2026-12-10T15:06:38.7163299Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Checkout repository	2026-12-10T15:06:38.8860587Z Switched to a new branch 'main'
+build	Checkout repository	2026-12-10T15:06:38.8866453Z branch 'main' set up to track 'origin/main'.
+build	Checkout repository	2026-12-10T15:06:38.8881724Z ##[endgroup]
+build	Checkout repository	2026-12-10T15:06:38.8943352Z [command]/usr/bin/git log -1 --format=%H
+build	Checkout repository	2026-12-10T15:06:38.8980844Z f92ce77535c88ec208c4981913eb8b218b6f8538
+build	Set up Docker Buildx	﻿2026-12-10T15:06:38.9378768Z ##[group]Run docker/setup-buildx-action@v3
+build	Set up Docker Buildx	2026-12-10T15:06:38.9379804Z with:
+build	Set up Docker Buildx	2026-12-10T15:06:38.9380354Z   driver: docker-container
+build	Set up Docker Buildx	2026-12-10T15:06:38.9381048Z   use: true
+build	Set up Docker Buildx	2026-12-10T15:06:38.9381560Z   keep-state: false
+build	Set up Docker Buildx	2026-12-10T15:06:38.9382487Z   cache-binary: true
+build	Set up Docker Buildx	2026-12-10T15:06:38.9383102Z   cleanup: true
+build	Set up Docker Buildx	2026-12-10T15:06:38.9383653Z   install: false
+build	Set up Docker Buildx	2026-12-10T15:06:38.9384214Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:39.2240457Z (node:2421) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Set up Docker Buildx	2026-12-10T15:06:39.2245231Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Set up Docker Buildx	2026-12-10T15:06:39.2329163Z ##[group]Docker info
+build	Set up Docker Buildx	2026-12-10T15:06:39.2356084Z [command]/usr/bin/docker version
+build	Set up Docker Buildx	2026-12-10T15:06:39.4093534Z Client: Docker Engine - Community
+build	Set up Docker Buildx	2026-12-10T15:06:39.4095454Z  Version:           29.4.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.4097243Z  API version:       1.54
+build	Set up Docker Buildx	2026-12-10T15:06:39.4098522Z  Go version:        go1.26.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.4099984Z  Git commit:        055a478
+build	Set up Docker Buildx	2026-12-10T15:06:39.4101381Z  Built:             Fri May  1 10:24:04 2026
+build	Set up Docker Buildx	2026-12-10T15:06:39.4103020Z  OS/Arch:           linux/amd64
+build	Set up Docker Buildx	2026-12-10T15:06:39.4104427Z  Context:           default
+build	Set up Docker Buildx	2026-12-10T15:06:39.4105248Z 
+build	Set up Docker Buildx	2026-12-10T15:06:39.4105782Z Server: Docker Engine - Community
+build	Set up Docker Buildx	2026-12-10T15:06:39.4107328Z  Engine:
+build	Set up Docker Buildx	2026-12-10T15:06:39.4108169Z   Version:          29.4.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.4109403Z   API version:      1.54 (minimum version 1.40)
+build	Set up Docker Buildx	2026-12-10T15:06:39.4110912Z   Go version:       go1.26.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.4112055Z   Git commit:       d329809
+build	Set up Docker Buildx	2026-12-10T15:06:39.4113256Z   Built:            Fri May  1 10:24:04 2026
+build	Set up Docker Buildx	2026-12-10T15:06:39.4114681Z   OS/Arch:          linux/amd64
+build	Set up Docker Buildx	2026-12-10T15:06:39.4115887Z   Experimental:     false
+build	Set up Docker Buildx	2026-12-10T15:06:39.4117217Z  containerd:
+build	Set up Docker Buildx	2026-12-10T15:06:39.4118093Z   Version:          v2.4.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.4119528Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+build	Set up Docker Buildx	2026-12-10T15:06:39.4121221Z  runc:
+build	Set up Docker Buildx	2026-12-10T15:06:39.4122100Z   Version:          1.5.3
+build	Set up Docker Buildx	2026-12-10T15:06:39.4123230Z   GitCommit:        v1.5.3-0-g46365c62
+build	Set up Docker Buildx	2026-12-10T15:06:39.4124520Z  docker-init:
+build	Set up Docker Buildx	2026-12-10T15:06:39.4125445Z   Version:          0.19.0
+build	Set up Docker Buildx	2026-12-10T15:06:39.4126602Z   GitCommit:        de40ad0
+build	Set up Docker Buildx	2026-12-10T15:06:39.4170091Z [command]/usr/bin/docker info
+build	Set up Docker Buildx	2026-12-10T15:06:39.6836324Z Client: Docker Engine - Community
+build	Set up Docker Buildx	2026-12-10T15:06:39.6838567Z  Version:    29.4.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.6839790Z  Context:    default
+build	Set up Docker Buildx	2026-12-10T15:06:39.6840912Z  Debug Mode: false
+build	Set up Docker Buildx	2026-12-10T15:06:39.6841967Z  Plugins:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6843047Z   buildx: Docker Buildx (Docker Inc.)
+build	Set up Docker Buildx	2026-12-10T15:06:39.6844582Z     Version:  v0.39.1
+build	Set up Docker Buildx	2026-12-10T15:06:39.6846197Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+build	Set up Docker Buildx	2026-12-10T15:06:39.6870878Z   compose: Docker Compose (Docker Inc.)
+build	Set up Docker Buildx	2026-12-10T15:06:39.6872489Z     Version:  v5.1.3
+build	Set up Docker Buildx	2026-12-10T15:06:39.6874110Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+build	Set up Docker Buildx	2026-12-10T15:06:39.6875652Z 
+build	Set up Docker Buildx	2026-12-10T15:06:39.6876079Z Server:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6877221Z  Containers: 0
+build	Set up Docker Buildx	2026-12-10T15:06:39.6878245Z   Running: 0
+build	Set up Docker Buildx	2026-12-10T15:06:39.6879226Z   Paused: 0
+build	Set up Docker Buildx	2026-12-10T15:06:39.6880212Z   Stopped: 0
+build	Set up Docker Buildx	2026-12-10T15:06:39.6881222Z  Images: 6
+build	Set up Docker Buildx	2026-12-10T15:06:39.6882219Z  Server Version: 29.4.2
+build	Set up Docker Buildx	2026-12-10T15:06:39.6883470Z  Storage Driver: overlayfs
+build	Set up Docker Buildx	2026-12-10T15:06:39.6884941Z   driver-type: io.containerd.snapshotter.v1
+build	Set up Docker Buildx	2026-12-10T15:06:39.6886633Z  Logging Driver: json-file
+build	Set up Docker Buildx	2026-12-10T15:06:39.6888170Z  Cgroup Driver: systemd
+build	Set up Docker Buildx	2026-12-10T15:06:39.6889388Z  Cgroup Version: 2
+build	Set up Docker Buildx	2026-12-10T15:06:39.6890503Z  Plugins:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6891457Z   Volume: local
+build	Set up Docker Buildx	2026-12-10T15:06:39.6892753Z   Network: bridge host ipvlan macvlan null overlay
+build	Set up Docker Buildx	2026-12-10T15:06:39.6895333Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+build	Set up Docker Buildx	2026-12-10T15:06:39.6897892Z  CDI spec directories:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6898995Z   /etc/cdi
+build	Set up Docker Buildx	2026-12-10T15:06:39.6899928Z   /var/run/cdi
+build	Set up Docker Buildx	2026-12-10T15:06:39.6901486Z  Swarm: inactive
+build	Set up Docker Buildx	2026-12-10T15:06:39.6902627Z  Runtimes: io.containerd.runc.v2 runc
+build	Set up Docker Buildx	2026-12-10T15:06:39.6904101Z  Default Runtime: runc
+build	Set up Docker Buildx	2026-12-10T15:06:39.6905340Z  Init Binary: docker-init
+build	Set up Docker Buildx	2026-12-10T15:06:39.6907904Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+build	Set up Docker Buildx	2026-12-10T15:06:39.6909958Z  runc version: v1.5.3-0-g46365c62
+build	Set up Docker Buildx	2026-12-10T15:06:39.6911513Z  init version: de40ad0
+build	Set up Docker Buildx	2026-12-10T15:06:39.6912681Z  Security Options:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6913854Z   apparmor
+build	Set up Docker Buildx	2026-12-10T15:06:39.6914801Z   seccomp
+build	Set up Docker Buildx	2026-12-10T15:06:39.6915751Z    Profile: builtin
+build	Set up Docker Buildx	2026-12-10T15:06:39.6917208Z   cgroupns
+build	Set up Docker Buildx	2026-12-10T15:06:39.6918278Z  Kernel Version: 7.0.0-1020-azure
+build	Set up Docker Buildx	2026-12-10T15:06:39.6919766Z  Operating System: Ubuntu 26.04.1 LTS
+build	Set up Docker Buildx	2026-12-10T15:06:39.6921258Z  OSType: linux
+build	Set up Docker Buildx	2026-12-10T15:06:39.6922298Z  Architecture: x86_64
+build	Set up Docker Buildx	2026-12-10T15:06:39.6923403Z  CPUs: 4
+build	Set up Docker Buildx	2026-12-10T15:06:39.6924325Z  Total Memory: 15.61GiB
+build	Set up Docker Buildx	2026-12-10T15:06:39.6925479Z  Name: runnervm5g69j
+build	Set up Docker Buildx	2026-12-10T15:06:39.6926951Z  ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+build	Set up Docker Buildx	2026-12-10T15:06:39.6928620Z  Docker Root Dir: /var/lib/docker
+build	Set up Docker Buildx	2026-12-10T15:06:39.6930114Z  Debug Mode: false
+build	Set up Docker Buildx	2026-12-10T15:06:39.6931281Z  Username: githubactions
+build	Set up Docker Buildx	2026-12-10T15:06:39.6932892Z  Experimental: false
+build	Set up Docker Buildx	2026-12-10T15:06:39.6934531Z  Insecure Registries:
+build	Set up Docker Buildx	2026-12-10T15:06:39.6941063Z   ::1/128
+build	Set up Docker Buildx	2026-12-10T15:06:39.6942097Z   127.0.0.0/8
+build	Set up Docker Buildx	2026-12-10T15:06:39.6942958Z  Live Restore Enabled: false
+build	Set up Docker Buildx	2026-12-10T15:06:39.6943982Z  Firewall Backend: iptables
+build	Set up Docker Buildx	2026-12-10T15:06:39.6944526Z 
+build	Set up Docker Buildx	2026-12-10T15:06:39.6945680Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:39.7766013Z ##[group]Buildx version
+build	Set up Docker Buildx	2026-12-10T15:06:39.7798573Z [command]/usr/bin/docker buildx version
+build	Set up Docker Buildx	2026-12-10T15:06:39.8606456Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+build	Set up Docker Buildx	2026-12-10T15:06:39.8663731Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:39.8869991Z ##[group]Inspecting default docker context
+build	Set up Docker Buildx	2026-12-10T15:06:39.9101486Z [
+build	Set up Docker Buildx	2026-12-10T15:06:39.9102680Z   {
+build	Set up Docker Buildx	2026-12-10T15:06:39.9103836Z     "Name": "default",
+build	Set up Docker Buildx	2026-12-10T15:06:39.9105418Z     "Metadata": {},
+build	Set up Docker Buildx	2026-12-10T15:06:39.9107273Z     "Endpoints": {
+build	Set up Docker Buildx	2026-12-10T15:06:39.9108550Z       "docker": {
+build	Set up Docker Buildx	2026-12-10T15:06:39.9109889Z         "Host": "unix:///var/run/docker.sock",
+build	Set up Docker Buildx	2026-12-10T15:06:39.9112092Z         "SkipTLSVerify": false
+build	Set up Docker Buildx	2026-12-10T15:06:39.9113607Z       }
+build	Set up Docker Buildx	2026-12-10T15:06:39.9114987Z     },
+build	Set up Docker Buildx	2026-12-10T15:06:39.9116147Z     "TLSMaterial": {},
+build	Set up Docker Buildx	2026-12-10T15:06:39.9117606Z     "Storage": {
+build	Set up Docker Buildx	2026-12-10T15:06:39.9118890Z       "MetadataPath": "<IN MEMORY>",
+build	Set up Docker Buildx	2026-12-10T15:06:39.9120080Z       "TLSPath": "<IN MEMORY>"
+build	Set up Docker Buildx	2026-12-10T15:06:39.9121329Z     }
+build	Set up Docker Buildx	2026-12-10T15:06:39.9122192Z   }
+build	Set up Docker Buildx	2026-12-10T15:06:39.9123037Z ]
+build	Set up Docker Buildx	2026-12-10T15:06:39.9124861Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:39.9126720Z ##[group]Creating a new builder instance
+build	Set up Docker Buildx	2026-12-10T15:06:40.0861638Z [command]/usr/bin/docker buildx create --name builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0 --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+build	Set up Docker Buildx	2026-12-10T15:06:40.1671737Z builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0
+build	Set up Docker Buildx	2026-12-10T15:06:40.1725375Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:40.1726299Z ##[group]Booting builder
+build	Set up Docker Buildx	2026-12-10T15:06:40.1765262Z [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0
+build	Set up Docker Buildx	2026-12-10T15:06:40.2542047Z #1 [internal] booting buildkit
+build	Set up Docker Buildx	2026-12-10T15:06:40.4050236Z #1 pulling image moby/buildkit:buildx-stable-1
+build	Set up Docker Buildx	2026-12-10T15:06:42.8933026Z #1 pulling image moby/buildkit:buildx-stable-1 2.6s done
+build	Set up Docker Buildx	2026-12-10T15:06:43.8530091Z #1 creating container buildx_buildkit_builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00
+build	Set up Docker Buildx	2026-12-10T15:06:44.6992722Z #1 creating container buildx_buildkit_builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00 0.8s done
+build	Set up Docker Buildx	2026-12-10T15:06:44.7340882Z #1 DONE 4.4s
+build	Set up Docker Buildx	2026-12-10T15:06:44.7739564Z Name:          builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0
+build	Set up Docker Buildx	2026-12-10T15:06:44.7740666Z Driver:        docker-container
+build	Set up Docker Buildx	2026-12-10T15:06:44.7741668Z Last Activity: 2026-12-10 15:06:40 +0000 UTC
+build	Set up Docker Buildx	2026-12-10T15:06:44.7742873Z 
+build	Set up Docker Buildx	2026-12-10T15:06:44.7743267Z Nodes:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7743960Z Name:                  builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00
+build	Set up Docker Buildx	2026-12-10T15:06:44.7745184Z Endpoint:              unix:///var/run/docker.sock
+build	Set up Docker Buildx	2026-12-10T15:06:44.7746009Z Status:                running
+build	Set up Docker Buildx	2026-12-10T15:06:44.7747568Z BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+build	Set up Docker Buildx	2026-12-10T15:06:44.7748990Z BuildKit version:      v0.35.1
+build	Set up Docker Buildx	2026-12-10T15:06:44.7749916Z Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/386
+build	Set up Docker Buildx	2026-12-10T15:06:44.7750875Z Labels:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7751596Z  org.mobyproject.buildkit.worker.executor:         oci
+build	Set up Docker Buildx	2026-12-10T15:06:44.7752593Z  org.mobyproject.buildkit.worker.hostname:         ba2c0cff78df
+build	Set up Docker Buildx	2026-12-10T15:06:44.7753733Z  org.mobyproject.buildkit.worker.network:          host
+build	Set up Docker Buildx	2026-12-10T15:06:44.7754836Z  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+build	Set up Docker Buildx	2026-12-10T15:06:44.7756008Z  org.mobyproject.buildkit.worker.selinux.enabled:  false
+build	Set up Docker Buildx	2026-12-10T15:06:44.7757316Z  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+build	Set up Docker Buildx	2026-12-10T15:06:44.7758315Z GC Policy rule#0:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7759024Z  All:            false
+build	Set up Docker Buildx	2026-12-10T15:06:44.7759948Z  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+build	Set up Docker Buildx	2026-12-10T15:06:44.7760899Z  Keep Duration:  48h0m0s
+build	Set up Docker Buildx	2026-12-10T15:06:44.7761509Z  Max Used Space: 488.3MiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7762239Z GC Policy rule#1:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7762941Z  All:            false
+build	Set up Docker Buildx	2026-12-10T15:06:44.7763604Z  Keep Duration:  1440h0m0s
+build	Set up Docker Buildx	2026-12-10T15:06:44.7764304Z  Reserved Space: 9.313GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7764949Z  Max Used Space: 93.13GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7765657Z  Min Free Space: 27.01GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7766692Z GC Policy rule#2:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7769113Z  All:            false
+build	Set up Docker Buildx	2026-12-10T15:06:44.7770944Z  Reserved Space: 9.313GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7771927Z  Max Used Space: 93.13GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7776626Z  Min Free Space: 27.01GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7777519Z GC Policy rule#3:
+build	Set up Docker Buildx	2026-12-10T15:06:44.7778336Z  All:            true
+build	Set up Docker Buildx	2026-12-10T15:06:44.7779089Z  Reserved Space: 9.313GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7779682Z  Max Used Space: 93.13GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7780248Z  Min Free Space: 27.01GiB
+build	Set up Docker Buildx	2026-12-10T15:06:44.7809114Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:44.9009551Z ##[group]Inspect builder
+build	Set up Docker Buildx	2026-12-10T15:06:44.9072123Z {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9072798Z   "nodes": [
+build	Set up Docker Buildx	2026-12-10T15:06:44.9073162Z     {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9073694Z       "name": "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9074405Z       "endpoint": "unix:///var/run/docker.sock",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9074978Z       "status": "running",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9075955Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9077165Z       "buildkit": "v0.35.1",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9077812Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9078579Z       "features": {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9079222Z         "Automatically load images to the Docker Engine image store": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9080021Z         "Cache export": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9080470Z         "Direct push": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9080933Z         "Docker exporter": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9081394Z         "Multi-platform build": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9081862Z         "OCI exporter": true
+build	Set up Docker Buildx	2026-12-10T15:06:44.9082240Z       },
+build	Set up Docker Buildx	2026-12-10T15:06:44.9082567Z       "labels": {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9083074Z         "org.mobyproject.buildkit.worker.executor": "oci",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9083773Z         "org.mobyproject.buildkit.worker.hostname": "ba2c0cff78df",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9084535Z         "org.mobyproject.buildkit.worker.network": "host",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9085304Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9086182Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9087536Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9088120Z       },
+build	Set up Docker Buildx	2026-12-10T15:06:44.9088520Z       "gcPolicy": [
+build	Set up Docker Buildx	2026-12-10T15:06:44.9089131Z         {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9089488Z           "all": false,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9089843Z           "filter": [
+build	Set up Docker Buildx	2026-12-10T15:06:44.9090373Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9090991Z           ],
+build	Set up Docker Buildx	2026-12-10T15:06:44.9091320Z           "keepDuration": "48h0m0s",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9091810Z           "maxUsedSpace": "488.3MiB"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9092268Z         },
+build	Set up Docker Buildx	2026-12-10T15:06:44.9092574Z         {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9092919Z           "all": false,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9093353Z           "keepDuration": "1440h0m0s",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9093875Z           "reservedSpace": "9.313GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9094408Z           "maxUsedSpace": "93.13GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9094890Z           "minFreeSpace": "27.01GiB"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9095355Z         },
+build	Set up Docker Buildx	2026-12-10T15:06:44.9095687Z         {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9096019Z           "all": false,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9096435Z           "reservedSpace": "9.313GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9097176Z           "maxUsedSpace": "93.13GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9097669Z           "minFreeSpace": "27.01GiB"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9098160Z         },
+build	Set up Docker Buildx	2026-12-10T15:06:44.9098502Z         {
+build	Set up Docker Buildx	2026-12-10T15:06:44.9098861Z           "all": true,
+build	Set up Docker Buildx	2026-12-10T15:06:44.9099249Z           "reservedSpace": "9.313GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9099692Z           "maxUsedSpace": "93.13GiB",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9100133Z           "minFreeSpace": "27.01GiB"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9100558Z         }
+build	Set up Docker Buildx	2026-12-10T15:06:44.9100868Z       ]
+build	Set up Docker Buildx	2026-12-10T15:06:44.9101165Z     }
+build	Set up Docker Buildx	2026-12-10T15:06:44.9101462Z   ],
+build	Set up Docker Buildx	2026-12-10T15:06:44.9101912Z   "name": "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9102512Z   "driver": "docker-container",
+build	Set up Docker Buildx	2026-12-10T15:06:44.9102976Z   "lastActivity": "2026-12-10T15:06:40.000Z"
+build	Set up Docker Buildx	2026-12-10T15:06:44.9103492Z }
+build	Set up Docker Buildx	2026-12-10T15:06:44.9104218Z ##[endgroup]
+build	Set up Docker Buildx	2026-12-10T15:06:44.9104835Z ##[group]BuildKit version
+build	Set up Docker Buildx	2026-12-10T15:06:44.9105334Z builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00: v0.35.1
+build	Set up Docker Buildx	2026-12-10T15:06:44.9106324Z ##[endgroup]
+build	Build the Docker image	﻿2026-12-10T15:06:44.9321134Z ##[group]Run docker/build-push-action@v5
+build	Build the Docker image	2026-12-10T15:06:44.9321477Z with:
+build	Build the Docker image	2026-12-10T15:06:44.9321689Z   context: .
+build	Build the Docker image	2026-12-10T15:06:44.9321904Z   push: false
+build	Build the Docker image	2026-12-10T15:06:44.9322133Z   tags: juice-shop-image:latest
+build	Build the Docker image	2026-12-10T15:06:44.9322398Z   load: false
+build	Build the Docker image	2026-12-10T15:06:44.9322603Z   no-cache: false
+build	Build the Docker image	2026-12-10T15:06:44.9322818Z   pull: false
+build	Build the Docker image	2026-12-10T15:06:44.9325401Z   github-token: ***
+build	Build the Docker image	2026-12-10T15:06:44.9325637Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.1793156Z (node:2895) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Build the Docker image	2026-12-10T15:06:45.1794565Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Build the Docker image	2026-12-10T15:06:45.1815042Z ##[group]GitHub Actions runtime token ACs
+build	Build the Docker image	2026-12-10T15:06:45.1827621Z refs/heads/main: read/write
+build	Build the Docker image	2026-12-10T15:06:45.1830018Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.1830732Z ##[group]Docker info
+build	Build the Docker image	2026-12-10T15:06:45.1865785Z [command]/usr/bin/docker version
+build	Build the Docker image	2026-12-10T15:06:45.2163756Z Client: Docker Engine - Community
+build	Build the Docker image	2026-12-10T15:06:45.2165020Z  Version:           29.4.2
+build	Build the Docker image	2026-12-10T15:06:45.2168611Z  API version:       1.54
+build	Build the Docker image	2026-12-10T15:06:45.2173225Z  Go version:        go1.26.2
+build	Build the Docker image	2026-12-10T15:06:45.2173876Z  Git commit:        055a478
+build	Build the Docker image	2026-12-10T15:06:45.2174494Z  Built:             Fri May  1 10:24:04 2026
+build	Build the Docker image	2026-12-10T15:06:45.2175130Z  OS/Arch:           linux/amd64
+build	Build the Docker image	2026-12-10T15:06:45.2175698Z  Context:           default
+build	Build the Docker image	2026-12-10T15:06:45.2176094Z 
+build	Build the Docker image	2026-12-10T15:06:45.2176414Z Server: Docker Engine - Community
+build	Build the Docker image	2026-12-10T15:06:45.2177292Z  Engine:
+build	Build the Docker image	2026-12-10T15:06:45.2177805Z   Version:          29.4.2
+build	Build the Docker image	2026-12-10T15:06:45.2178387Z   API version:      1.54 (minimum version 1.40)
+build	Build the Docker image	2026-12-10T15:06:45.2179042Z   Go version:       go1.26.2
+build	Build the Docker image	2026-12-10T15:06:45.2179577Z   Git commit:       d329809
+build	Build the Docker image	2026-12-10T15:06:45.2180106Z   Built:            Fri May  1 10:24:04 2026
+build	Build the Docker image	2026-12-10T15:06:45.2180675Z   OS/Arch:          linux/amd64
+build	Build the Docker image	2026-12-10T15:06:45.2181684Z   Experimental:     false
+build	Build the Docker image	2026-12-10T15:06:45.2182224Z  containerd:
+build	Build the Docker image	2026-12-10T15:06:45.2182755Z   Version:          v2.4.2
+build	Build the Docker image	2026-12-10T15:06:45.2183373Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+build	Build the Docker image	2026-12-10T15:06:45.2184143Z  runc:
+build	Build the Docker image	2026-12-10T15:06:45.2184612Z   Version:          1.5.3
+build	Build the Docker image	2026-12-10T15:06:45.2185151Z   GitCommit:        v1.5.3-0-g46365c62
+build	Build the Docker image	2026-12-10T15:06:45.2220843Z  docker-init:
+build	Build the Docker image	2026-12-10T15:06:45.2240421Z   Version:          0.19.0
+build	Build the Docker image	2026-12-10T15:06:45.2241183Z   GitCommit:        de40ad0
+build	Build the Docker image	2026-12-10T15:06:45.2242453Z [command]/usr/bin/docker info
+build	Build the Docker image	2026-12-10T15:06:45.2880664Z Client: Docker Engine - Community
+build	Build the Docker image	2026-12-10T15:06:45.2884319Z  Version:    29.4.2
+build	Build the Docker image	2026-12-10T15:06:45.2884944Z  Context:    default
+build	Build the Docker image	2026-12-10T15:06:45.2885532Z  Debug Mode: false
+build	Build the Docker image	2026-12-10T15:06:45.2886063Z  Plugins:
+build	Build the Docker image	2026-12-10T15:06:45.2886604Z   buildx: Docker Buildx (Docker Inc.)
+build	Build the Docker image	2026-12-10T15:06:45.2887456Z     Version:  v0.39.1
+build	Build the Docker image	2026-12-10T15:06:45.2888163Z     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+build	Build the Docker image	2026-12-10T15:06:45.2888984Z   compose: Docker Compose (Docker Inc.)
+build	Build the Docker image	2026-12-10T15:06:45.2889647Z     Version:  v5.1.3
+build	Build the Docker image	2026-12-10T15:06:45.2890312Z     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+build	Build the Docker image	2026-12-10T15:06:45.2890909Z 
+build	Build the Docker image	2026-12-10T15:06:45.2891212Z Server:
+build	Build the Docker image	2026-12-10T15:06:45.2891706Z  Containers: 1
+build	Build the Docker image	2026-12-10T15:06:45.2892213Z   Running: 1
+build	Build the Docker image	2026-12-10T15:06:45.2892711Z   Paused: 0
+build	Build the Docker image	2026-12-10T15:06:45.2893201Z   Stopped: 0
+build	Build the Docker image	2026-12-10T15:06:45.2893689Z  Images: 7
+build	Build the Docker image	2026-12-10T15:06:45.2894189Z  Server Version: 29.4.2
+build	Build the Docker image	2026-12-10T15:06:45.2894758Z  Storage Driver: overlayfs
+build	Build the Docker image	2026-12-10T15:06:45.2895416Z   driver-type: io.containerd.snapshotter.v1
+build	Build the Docker image	2026-12-10T15:06:45.2896101Z  Logging Driver: json-file
+build	Build the Docker image	2026-12-10T15:06:45.2896678Z  Cgroup Driver: systemd
+build	Build the Docker image	2026-12-10T15:06:45.2897405Z  Cgroup Version: 2
+build	Build the Docker image	2026-12-10T15:06:45.2897916Z  Plugins:
+build	Build the Docker image	2026-12-10T15:06:45.2898358Z   Volume: local
+build	Build the Docker image	2026-12-10T15:06:45.2898877Z   Network: bridge host ipvlan macvlan null overlay
+build	Build the Docker image	2026-12-10T15:06:45.2899737Z   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+build	Build the Docker image	2026-12-10T15:06:45.2900988Z  CDI spec directories:
+build	Build the Docker image	2026-12-10T15:06:45.2901490Z   /etc/cdi
+build	Build the Docker image	2026-12-10T15:06:45.2901938Z   /var/run/cdi
+build	Build the Docker image	2026-12-10T15:06:45.2902412Z  Swarm: inactive
+build	Build the Docker image	2026-12-10T15:06:45.2902933Z  Runtimes: io.containerd.runc.v2 runc
+build	Build the Docker image	2026-12-10T15:06:45.2903546Z  Default Runtime: runc
+build	Build the Docker image	2026-12-10T15:06:45.2904063Z  Init Binary: docker-init
+build	Build the Docker image	2026-12-10T15:06:45.2904724Z  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+build	Build the Docker image	2026-12-10T15:06:45.2905477Z  runc version: v1.5.3-0-g46365c62
+build	Build the Docker image	2026-12-10T15:06:45.2906045Z  init version: de40ad0
+build	Build the Docker image	2026-12-10T15:06:45.2906557Z  Security Options:
+build	Build the Docker image	2026-12-10T15:06:45.2907202Z   apparmor
+build	Build the Docker image	2026-12-10T15:06:45.2907641Z   seccomp
+build	Build the Docker image	2026-12-10T15:06:45.2908069Z    Profile: builtin
+build	Build the Docker image	2026-12-10T15:06:45.2908539Z   cgroupns
+build	Build the Docker image	2026-12-10T15:06:45.2909004Z  Kernel Version: 7.0.0-1020-azure
+build	Build the Docker image	2026-12-10T15:06:45.2909587Z  Operating System: Ubuntu 26.04.1 LTS
+build	Build the Docker image	2026-12-10T15:06:45.2910205Z  OSType: linux
+build	Build the Docker image	2026-12-10T15:06:45.2910691Z  Architecture: x86_64
+build	Build the Docker image	2026-12-10T15:06:45.2911235Z  CPUs: 4
+build	Build the Docker image	2026-12-10T15:06:45.2911734Z  Total Memory: 15.61GiB
+build	Build the Docker image	2026-12-10T15:06:45.2912253Z  Name: runnervm5g69j
+build	Build the Docker image	2026-12-10T15:06:45.2912785Z  ID: 5e6d5f43-d65b-4607-ab1a-5e3524e9d4fe
+build	Build the Docker image	2026-12-10T15:06:45.2913400Z  Docker Root Dir: /var/lib/docker
+build	Build the Docker image	2026-12-10T15:06:45.2913989Z  Debug Mode: false
+build	Build the Docker image	2026-12-10T15:06:45.2914490Z  Username: githubactions
+build	Build the Docker image	2026-12-10T15:06:45.2915016Z  Experimental: false
+build	Build the Docker image	2026-12-10T15:06:45.2915538Z  Insecure Registries:
+build	Build the Docker image	2026-12-10T15:06:45.2916079Z   ::1/128
+build	Build the Docker image	2026-12-10T15:06:45.2916515Z   127.0.0.0/8
+build	Build the Docker image	2026-12-10T15:06:45.2917494Z  Live Restore Enabled: false
+build	Build the Docker image	2026-12-10T15:06:45.2918125Z  Firewall Backend: iptables
+build	Build the Docker image	2026-12-10T15:06:45.2918569Z 
+build	Build the Docker image	2026-12-10T15:06:45.2930474Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.2931129Z ##[group]Proxy configuration
+build	Build the Docker image	2026-12-10T15:06:45.2933955Z No proxy configuration found
+build	Build the Docker image	2026-12-10T15:06:45.2934746Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.3662523Z ##[group]Buildx version
+build	Build the Docker image	2026-12-10T15:06:45.3707128Z [command]/usr/bin/docker buildx version
+build	Build the Docker image	2026-12-10T15:06:45.4366648Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+build	Build the Docker image	2026-12-10T15:06:45.4408772Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.4409203Z ##[group]Builder info
+build	Build the Docker image	2026-12-10T15:06:45.5559942Z {
+build	Build the Docker image	2026-12-10T15:06:45.5563540Z   "nodes": [
+build	Build the Docker image	2026-12-10T15:06:45.5563960Z     {
+build	Build the Docker image	2026-12-10T15:06:45.5564438Z       "name": "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00",
+build	Build the Docker image	2026-12-10T15:06:45.5565116Z       "endpoint": "unix:///var/run/docker.sock",
+build	Build the Docker image	2026-12-10T15:06:45.5565652Z       "status": "running",
+build	Build the Docker image	2026-12-10T15:06:45.5566590Z       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+build	Build the Docker image	2026-12-10T15:06:45.5568994Z       "buildkit": "v0.35.1",
+build	Build the Docker image	2026-12-10T15:06:45.5569920Z       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/386",
+build	Build the Docker image	2026-12-10T15:06:45.5571101Z       "features": {
+build	Build the Docker image	2026-12-10T15:06:45.5571726Z         "Automatically load images to the Docker Engine image store": true,
+build	Build the Docker image	2026-12-10T15:06:45.5572479Z         "Cache export": true,
+build	Build the Docker image	2026-12-10T15:06:45.5572939Z         "Direct push": true,
+build	Build the Docker image	2026-12-10T15:06:45.5573369Z         "Docker exporter": true,
+build	Build the Docker image	2026-12-10T15:06:45.5573830Z         "Multi-platform build": true,
+build	Build the Docker image	2026-12-10T15:06:45.5574327Z         "OCI exporter": true
+build	Build the Docker image	2026-12-10T15:06:45.5574738Z       },
+build	Build the Docker image	2026-12-10T15:06:45.5575070Z       "labels": {
+build	Build the Docker image	2026-12-10T15:06:45.5575603Z         "org.mobyproject.buildkit.worker.executor": "oci",
+build	Build the Docker image	2026-12-10T15:06:45.5576432Z         "org.mobyproject.buildkit.worker.hostname": "ba2c0cff78df",
+build	Build the Docker image	2026-12-10T15:06:45.5578514Z         "org.mobyproject.buildkit.worker.network": "host",
+build	Build the Docker image	2026-12-10T15:06:45.5579337Z         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+build	Build the Docker image	2026-12-10T15:06:45.5580295Z         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+build	Build the Docker image	2026-12-10T15:06:45.5581125Z         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+build	Build the Docker image	2026-12-10T15:06:45.5581801Z       },
+build	Build the Docker image	2026-12-10T15:06:45.5582141Z       "gcPolicy": [
+build	Build the Docker image	2026-12-10T15:06:45.5583018Z         {
+build	Build the Docker image	2026-12-10T15:06:45.5583377Z           "all": false,
+build	Build the Docker image	2026-12-10T15:06:45.5583769Z           "filter": [
+build	Build the Docker image	2026-12-10T15:06:45.5584373Z             "type==source.local type==exec.cachemount type==source.git.checkout"
+build	Build the Docker image	2026-12-10T15:06:45.5585027Z           ],
+build	Build the Docker image	2026-12-10T15:06:45.5585395Z           "keepDuration": "48h0m0s"
+build	Build the Docker image	2026-12-10T15:06:45.5585832Z         },
+build	Build the Docker image	2026-12-10T15:06:45.5586218Z         {
+build	Build the Docker image	2026-12-10T15:06:45.5586583Z           "all": false,
+build	Build the Docker image	2026-12-10T15:06:45.5587213Z           "keepDuration": "1440h0m0s"
+build	Build the Docker image	2026-12-10T15:06:45.5587704Z         },
+build	Build the Docker image	2026-12-10T15:06:45.5588024Z         {
+build	Build the Docker image	2026-12-10T15:06:45.5588368Z           "all": false
+build	Build the Docker image	2026-12-10T15:06:45.5588740Z         },
+build	Build the Docker image	2026-12-10T15:06:45.5589093Z         {
+build	Build the Docker image	2026-12-10T15:06:45.5589417Z           "all": true
+build	Build the Docker image	2026-12-10T15:06:45.5589788Z         }
+build	Build the Docker image	2026-12-10T15:06:45.5590108Z       ]
+build	Build the Docker image	2026-12-10T15:06:45.5590440Z     }
+build	Build the Docker image	2026-12-10T15:06:45.5590751Z   ],
+build	Build the Docker image	2026-12-10T15:06:45.5591258Z   "name": "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0",
+build	Build the Docker image	2026-12-10T15:06:45.5591890Z   "driver": "docker-container",
+build	Build the Docker image	2026-12-10T15:06:45.5592421Z   "lastActivity": "2026-12-10T15:06:40.000Z"
+build	Build the Docker image	2026-12-10T15:06:45.5592905Z }
+build	Build the Docker image	2026-12-10T15:06:45.5593746Z ##[endgroup]
+build	Build the Docker image	2026-12-10T15:06:45.7587812Z [command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-NkJEDJ/build-iidfile-8fde0c3c14.txt --attest type=provenance,mode=max,builder-id=https://github.com/henriquePonte/LES-DevSecOps/actions/runs/48576070807 --tag juice-shop-image:latest --metadata-file /home/runner/work/_temp/docker-actions-toolkit-NkJEDJ/build-metadata-2dfe0ab416.json .
+build	Build the Docker image	2026-12-10T15:06:46.0574325Z #0 building with "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0" instance using docker-container driver
+build	Build the Docker image	2026-12-10T15:06:46.0575130Z 
+build	Build the Docker image	2026-12-10T15:06:46.0575352Z #1 [internal] load build definition from Dockerfile
+build	Build the Docker image	2026-12-10T15:06:46.0575913Z #1 transferring dockerfile: 1.71kB done
+build	Build the Docker image	2026-12-10T15:06:46.0577148Z #1 DONE 0.0s
+build	Build the Docker image	2026-12-10T15:06:46.0577360Z 
+build	Build the Docker image	2026-12-10T15:06:46.0577601Z #2 [internal] load metadata for docker.io/library/node:24
+build	Build the Docker image	2026-12-10T15:06:46.2693604Z #2 ...
+build	Build the Docker image	2026-12-10T15:06:46.2693902Z 
+build	Build the Docker image	2026-12-10T15:06:46.2694172Z #3 [auth] library/node:pull token for registry-1.docker.io
+build	Build the Docker image	2026-12-10T15:06:46.2694722Z #3 DONE 0.0s
+build	Build the Docker image	2026-12-10T15:06:46.4190837Z 
+build	Build the Docker image	2026-12-10T15:06:46.4191625Z #4 [internal] load metadata for gcr.io/distroless/nodejs24-debian13:latest
+build	Build the Docker image	2026-12-10T15:06:46.8220583Z #4 ...
+build	Build the Docker image	2026-12-10T15:06:46.8220862Z 
+build	Build the Docker image	2026-12-10T15:06:46.8221129Z #2 [internal] load metadata for docker.io/library/node:24
+build	Build the Docker image	2026-12-10T15:06:46.8221664Z #2 DONE 0.9s
+build	Build the Docker image	2026-12-10T15:06:46.9727860Z 
+build	Build the Docker image	2026-12-10T15:06:46.9728583Z #4 [internal] load metadata for gcr.io/distroless/nodejs24-debian13:latest
+build	Build the Docker image	2026-12-10T15:06:46.9886425Z #4 DONE 1.1s
+build	Build the Docker image	2026-12-10T15:06:47.0939310Z 
+build	Build the Docker image	2026-12-10T15:06:47.0949031Z #5 [internal] load .dockerignore
+build	Build the Docker image	2026-12-10T15:06:47.0949853Z #5 transferring context: 422B done
+build	Build the Docker image	2026-12-10T15:06:47.0950506Z #5 DONE 0.0s
+build	Build the Docker image	2026-12-10T15:06:47.0950881Z 
+build	Build the Docker image	2026-12-10T15:06:47.0951782Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:47.0953491Z #6 resolve docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624 done
+build	Build the Docker image	2026-12-10T15:06:47.0954899Z #6 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:06:47.0955130Z 
+build	Build the Docker image	2026-12-10T15:06:47.0964957Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:47.0968946Z #7 resolve gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55 done
+build	Build the Docker image	2026-12-10T15:06:47.1949360Z #7 DONE 0.2s
+build	Build the Docker image	2026-12-10T15:06:47.1950211Z 
+build	Build the Docker image	2026-12-10T15:06:47.1950703Z #8 [internal] load build context
+build	Build the Docker image	2026-12-10T15:06:47.7979785Z #8 transferring context: 28.47MB 0.7s done
+build	Build the Docker image	2026-12-10T15:06:47.7981117Z #8 DONE 0.7s
+build	Build the Docker image	2026-12-10T15:06:47.7981648Z 
+build	Build the Docker image	2026-12-10T15:06:47.7982583Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:47.7984394Z #6 sha256:f2a8dfcd6e10fe21f28930175be1cd2cb4788c96be8963567bcfd777b1684a0c 447B / 447B 0.1s done
+build	Build the Docker image	2026-12-10T15:06:47.7985682Z #6 sha256:4ecf9c1202833ff4f822d840d8609a18cbf1c6aafd712c1389e13641bc5a15d2 1.25MB / 1.25MB 0.2s done
+build	Build the Docker image	2026-12-10T15:06:47.7986601Z #6 sha256:4a02875224ee1641319b91be9e1e257efbb73e21dcfe5be43b6c8079e97d7e58 60.27MB / 60.27MB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:47.7987951Z #6 sha256:182d3c047b26e0af528dbae16bf306e2c93206c722823701ca2146d8b049fcd5 3.33kB / 3.33kB 0.2s done
+build	Build the Docker image	2026-12-10T15:06:47.7989131Z #6 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 170.92MB / 212.33MB 0.6s
+build	Build the Docker image	2026-12-10T15:06:47.7990030Z #6 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 64.43MB / 64.43MB 0.4s done
+build	Build the Docker image	2026-12-10T15:06:47.7991077Z #6 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 23.87MB / 23.87MB 0.2s done
+build	Build the Docker image	2026-12-10T15:06:47.7992363Z #6 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 16.78MB / 48.53MB 0.2s
+build	Build the Docker image	2026-12-10T15:06:47.9438296Z #6 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 212.33MB / 212.33MB 0.8s
+build	Build the Docker image	2026-12-10T15:06:47.9440948Z #6 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 48.53MB / 48.53MB 0.3s done
+build	Build the Docker image	2026-12-10T15:06:47.9444741Z #6 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b
+build	Build the Docker image	2026-12-10T15:06:48.2404566Z #6 sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 212.33MB / 212.33MB 1.0s done
+build	Build the Docker image	2026-12-10T15:06:49.4051612Z #6 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 1.4s done
+build	Build the Docker image	2026-12-10T15:06:49.4053370Z #6 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67
+build	Build the Docker image	2026-12-10T15:06:49.7878076Z #6 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 0.4s done
+build	Build the Docker image	2026-12-10T15:06:49.7881614Z #6 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8
+build	Build the Docker image	2026-12-10T15:06:50.5780177Z #6 ...
+build	Build the Docker image	2026-12-10T15:06:50.5780543Z 
+build	Build the Docker image	2026-12-10T15:06:50.5781352Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:50.5783199Z #7 sha256:8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198 84.21kB / 84.21kB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5784638Z #7 sha256:5ee37468383664f15928ab69ae8f284a78f5d5c24093444a723ab3b902faa97a 44.99MB / 44.99MB 1.1s done
+build	Build the Docker image	2026-12-10T15:06:50.5785996Z #7 sha256:7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786 901.29kB / 901.29kB 0.9s done
+build	Build the Docker image	2026-12-10T15:06:50.5787399Z #7 sha256:dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d 158.45kB / 158.45kB 0.7s done
+build	Build the Docker image	2026-12-10T15:06:50.5788766Z #7 sha256:208bf18bfcdc726b93ead2fc48fe5c02345604d3f4654a96b9d809618f0f5025 95.97kB / 95.97kB 0.6s done
+build	Build the Docker image	2026-12-10T15:06:50.5789752Z #7 sha256:1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec 51.53kB / 51.53kB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5790537Z #7 sha256:7c99b5774dc0ec8700e207cadc616517b6e3b95913855c7a4d06ff36563bd5b3 373.05kB / 373.05kB 0.7s done
+build	Build the Docker image	2026-12-10T15:06:50.5791289Z #7 sha256:dc3a277fba81a32013228a49c15249a064cd6ff510a269ceba8da17a98ad759c 3.09MB / 3.09MB 0.4s done
+build	Build the Docker image	2026-12-10T15:06:50.5792587Z #7 sha256:388a4a825d2dd0a7efec6a47c1167eb42f55871b0b23be7b7d56d749c693f375 5.08MB / 5.08MB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5793924Z #7 sha256:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0 142.00kB / 142.00kB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5795175Z #7 sha256:c3c9c2f21e6c3293a061cee538a81f4cb29ea224f43d075750ec702b923b77d7 312B / 312B 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5796381Z #7 sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 80B / 80B 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5798818Z #7 sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a 351B / 351B 0.3s done
+build	Build the Docker image	2026-12-10T15:06:50.5800389Z #7 sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 123B / 123B 0.3s done
+build	Build the Docker image	2026-12-10T15:06:50.5801642Z #7 sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 162B / 162B 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5802834Z #7 sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 188B / 188B 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5804019Z #7 sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a 67B / 67B 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5805238Z #7 sha256:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28 32.09kB / 32.09kB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5806530Z #7 sha256:777e9d0975e474519f4f14ff87e547cbb8f9fff4cfc4f1a147ac81906880e503 257.71kB / 257.71kB 0.4s done
+build	Build the Docker image	2026-12-10T15:06:50.5808306Z #7 sha256:fc4330146a1cc76e06ce6def693f5da42c16e2615be6f49e1ea5b6e249ff8262 290.16kB / 290.16kB 0.5s done
+build	Build the Docker image	2026-12-10T15:06:50.5809624Z #7 sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0 12.68kB / 12.68kB 0.2s done
+build	Build the Docker image	2026-12-10T15:06:50.5810938Z #7 sha256:47022ed985f76a5fc9035a24238b283fb1b3e1e27bee9de15b134cdbb39bcfea 124.56kB / 124.56kB 0.8s done
+build	Build the Docker image	2026-12-10T15:06:50.5812528Z #7 extracting sha256:47022ed985f76a5fc9035a24238b283fb1b3e1e27bee9de15b134cdbb39bcfea 0.0s done
+build	Build the Docker image	2026-12-10T15:06:50.5813712Z #7 extracting sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0 done
+build	Build the Docker image	2026-12-10T15:06:50.5814880Z #7 extracting sha256:fc4330146a1cc76e06ce6def693f5da42c16e2615be6f49e1ea5b6e249ff8262 0.1s done
+build	Build the Docker image	2026-12-10T15:06:50.5815724Z #7 DONE 3.6s
+build	Build the Docker image	2026-12-10T15:06:50.6817730Z 
+build	Build the Docker image	2026-12-10T15:06:50.6818995Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:50.6820610Z #7 extracting sha256:777e9d0975e474519f4f14ff87e547cbb8f9fff4cfc4f1a147ac81906880e503 0.1s done
+build	Build the Docker image	2026-12-10T15:06:50.6821482Z #7 DONE 3.7s
+build	Build the Docker image	2026-12-10T15:06:50.6821913Z 
+build	Build the Docker image	2026-12-10T15:06:50.6823110Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:50.8507993Z #6 ...
+build	Build the Docker image	2026-12-10T15:06:50.8508345Z 
+build	Build the Docker image	2026-12-10T15:06:50.8509144Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:50.8510632Z #7 extracting sha256:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28 done
+build	Build the Docker image	2026-12-10T15:06:50.8511768Z #7 extracting sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a done
+build	Build the Docker image	2026-12-10T15:06:50.8512827Z #7 extracting sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212 done
+build	Build the Docker image	2026-12-10T15:06:50.8513910Z #7 extracting sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4 done
+build	Build the Docker image	2026-12-10T15:06:50.8514807Z #7 extracting sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296 done
+build	Build the Docker image	2026-12-10T15:06:50.8515924Z #7 extracting sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112 done
+build	Build the Docker image	2026-12-10T15:06:50.8517137Z #7 extracting sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a done
+build	Build the Docker image	2026-12-10T15:06:50.8518065Z #7 extracting sha256:c3c9c2f21e6c3293a061cee538a81f4cb29ea224f43d075750ec702b923b77d7 done
+build	Build the Docker image	2026-12-10T15:06:50.8519163Z #7 extracting sha256:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0 done
+build	Build the Docker image	2026-12-10T15:06:50.8520257Z #7 extracting sha256:388a4a825d2dd0a7efec6a47c1167eb42f55871b0b23be7b7d56d749c693f375 0.1s done
+build	Build the Docker image	2026-12-10T15:06:50.8521026Z #7 DONE 3.8s
+build	Build the Docker image	2026-12-10T15:06:50.9641447Z 
+build	Build the Docker image	2026-12-10T15:06:50.9642775Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:50.9644277Z #7 extracting sha256:dc3a277fba81a32013228a49c15249a064cd6ff510a269ceba8da17a98ad759c 0.1s done
+build	Build the Docker image	2026-12-10T15:06:50.9645754Z #7 extracting sha256:7c99b5774dc0ec8700e207cadc616517b6e3b95913855c7a4d06ff36563bd5b3 0.0s done
+build	Build the Docker image	2026-12-10T15:06:50.9647284Z #7 extracting sha256:208bf18bfcdc726b93ead2fc48fe5c02345604d3f4654a96b9d809618f0f5025 done
+build	Build the Docker image	2026-12-10T15:06:50.9648939Z #7 extracting sha256:dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d done
+build	Build the Docker image	2026-12-10T15:06:50.9650080Z #7 extracting sha256:7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786 0.0s done
+build	Build the Docker image	2026-12-10T15:06:50.9650618Z #7 DONE 3.9s
+build	Build the Docker image	2026-12-10T15:06:50.9650765Z 
+build	Build the Docker image	2026-12-10T15:06:50.9651194Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:51.2493903Z #6 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 1.6s done
+build	Build the Docker image	2026-12-10T15:06:51.2509531Z #6 DONE 4.2s
+build	Build the Docker image	2026-12-10T15:06:51.2509814Z 
+build	Build the Docker image	2026-12-10T15:06:51.2510664Z #7 [stage-1 1/3] FROM gcr.io/distroless/nodejs24-debian13:latest@sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55
+build	Build the Docker image	2026-12-10T15:06:51.2512593Z #7 extracting sha256:8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198 0.0s done
+build	Build the Docker image	2026-12-10T15:06:51.2513884Z #7 extracting sha256:1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec done
+build	Build the Docker image	2026-12-10T15:06:51.2515022Z #7 extracting sha256:5ee37468383664f15928ab69ae8f284a78f5d5c24093444a723ab3b902faa97a
+build	Build the Docker image	2026-12-10T15:06:51.6490969Z #7 extracting sha256:5ee37468383664f15928ab69ae8f284a78f5d5c24093444a723ab3b902faa97a 0.7s done
+build	Build the Docker image	2026-12-10T15:06:51.6491972Z #7 DONE 4.6s
+build	Build the Docker image	2026-12-10T15:06:51.6492179Z 
+build	Build the Docker image	2026-12-10T15:06:51.6492868Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:51.6494161Z #6 extracting sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b
+build	Build the Docker image	2026-12-10T15:06:52.9906526Z #6 ...
+build	Build the Docker image	2026-12-10T15:06:52.9907201Z 
+build	Build the Docker image	2026-12-10T15:06:52.9907861Z #9 [stage-1 2/3] WORKDIR /juice-shop
+build	Build the Docker image	2026-12-10T15:06:52.9908435Z #9 DONE 1.3s
+build	Build the Docker image	2026-12-10T15:06:53.1417325Z 
+build	Build the Docker image	2026-12-10T15:06:53.1424126Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:55.3617334Z #6 extracting sha256:61803e51d3791410bd61857ddb7d0bd21a7322b7b464814be2f2ed86f45f6a8b 4.1s done
+build	Build the Docker image	2026-12-10T15:06:55.3618714Z #6 DONE 8.4s
+build	Build the Docker image	2026-12-10T15:06:55.5187393Z 
+build	Build the Docker image	2026-12-10T15:06:55.5189197Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:55.5190613Z #6 extracting sha256:182d3c047b26e0af528dbae16bf306e2c93206c722823701ca2146d8b049fcd5 done
+build	Build the Docker image	2026-12-10T15:06:55.5191446Z #6 extracting sha256:4a02875224ee1641319b91be9e1e257efbb73e21dcfe5be43b6c8079e97d7e58
+build	Build the Docker image	2026-12-10T15:06:56.9643809Z #6 extracting sha256:4a02875224ee1641319b91be9e1e257efbb73e21dcfe5be43b6c8079e97d7e58 1.6s done
+build	Build the Docker image	2026-12-10T15:06:56.9645104Z #6 DONE 10.0s
+build	Build the Docker image	2026-12-10T15:06:57.1567499Z 
+build	Build the Docker image	2026-12-10T15:06:57.1569008Z #6 [installer  1/17] FROM docker.io/library/node:24@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624
+build	Build the Docker image	2026-12-10T15:06:57.1571164Z #6 extracting sha256:4ecf9c1202833ff4f822d840d8609a18cbf1c6aafd712c1389e13641bc5a15d2 0.0s done
+build	Build the Docker image	2026-12-10T15:06:57.1572892Z #6 extracting sha256:f2a8dfcd6e10fe21f28930175be1cd2cb4788c96be8963567bcfd777b1684a0c done
+build	Build the Docker image	2026-12-10T15:06:57.1574174Z #6 DONE 10.0s
+build	Build the Docker image	2026-12-10T15:06:57.1574573Z 
+build	Build the Docker image	2026-12-10T15:06:57.1574854Z #10 [installer  2/17] COPY . /juice-shop
+build	Build the Docker image	2026-12-10T15:06:58.9378690Z #10 DONE 1.9s
+build	Build the Docker image	2026-12-10T15:06:59.1087075Z 
+build	Build the Docker image	2026-12-10T15:06:59.1087737Z #11 [installer  3/17] WORKDIR /juice-shop
+build	Build the Docker image	2026-12-10T15:06:59.1088119Z #11 DONE 0.0s
+build	Build the Docker image	2026-12-10T15:06:59.1088261Z 
+build	Build the Docker image	2026-12-10T15:06:59.1088451Z #12 [installer  4/17] RUN npm install -g npm@11.19.1
+build	Build the Docker image	2026-12-10T15:07:04.4305672Z #12 5.472 
+build	Build the Docker image	2026-12-10T15:07:04.4306532Z #12 5.472 changed 23 packages in 5s
+build	Build the Docker image	2026-12-10T15:07:04.5717115Z #12 DONE 5.6s
+build	Build the Docker image	2026-12-10T15:07:04.7229047Z 
+build	Build the Docker image	2026-12-10T15:07:04.7229859Z #13 [installer  5/17] RUN npm install -g typescript@^6.0.3
+build	Build the Docker image	2026-12-10T15:07:05.6793222Z #13 1.107 
+build	Build the Docker image	2026-12-10T15:07:05.6793745Z #13 1.107 added 1 package in 951ms
+build	Build the Docker image	2026-12-10T15:07:05.8559444Z #13 1.109 npm notice
+build	Build the Docker image	2026-12-10T15:07:05.8560974Z #13 1.109 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+build	Build the Docker image	2026-12-10T15:07:05.8562008Z #13 1.109 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+build	Build the Docker image	2026-12-10T15:07:05.8562879Z #13 1.109 npm notice To update run: npm install -g npm@12.2.3
+build	Build the Docker image	2026-12-10T15:07:05.8563468Z #13 1.109 npm notice
+build	Build the Docker image	2026-12-10T15:07:05.8563841Z #13 DONE 1.1s
+build	Build the Docker image	2026-12-10T15:07:05.8564062Z 
+build	Build the Docker image	2026-12-10T15:07:05.8564254Z #14 [installer  6/17] RUN npm ci --omit=dev
+build	Build the Docker image	2026-12-10T15:07:17.0951127Z #14 11.39 
+build	Build the Docker image	2026-12-10T15:07:17.0951796Z #14 11.39 > juice-shop@20.5.0 postinstall
+build	Build the Docker image	2026-12-10T15:07:17.0954263Z #14 11.39 > node scripts/install-frontend.mjs && npm run build:frontend && (npm run --silent build:server || cd .)
+build	Build the Docker image	2026-12-10T15:07:17.0956619Z #14 11.39 
+build	Build the Docker image	2026-12-10T15:07:31.1535337Z #14 25.45 
+build	Build the Docker image	2026-12-10T15:07:31.1536056Z #14 25.45 added 466 packages, and audited 467 packages in 14s
+build	Build the Docker image	2026-12-10T15:07:31.3424375Z #14 25.45 
+build	Build the Docker image	2026-12-10T15:07:31.3424950Z #14 25.45 126 packages are looking for funding
+build	Build the Docker image	2026-12-10T15:07:31.3425596Z #14 25.45   run `npm fund` for details
+build	Build the Docker image	2026-12-10T15:07:31.3426027Z #14 25.49 
+build	Build the Docker image	2026-12-10T15:07:31.3426494Z #14 25.49 21 vulnerabilities (13 low, 4 moderate, 4 high)
+build	Build the Docker image	2026-12-10T15:07:31.3427310Z #14 25.49 
+build	Build the Docker image	2026-12-10T15:07:31.3427808Z #14 25.49 To address issues that do not require attention, run:
+build	Build the Docker image	2026-12-10T15:07:31.3428437Z #14 25.49   npm audit fix
+build	Build the Docker image	2026-12-10T15:07:31.3428846Z #14 25.49 
+build	Build the Docker image	2026-12-10T15:07:31.3429344Z #14 25.49 To address all issues (including breaking changes), run:
+build	Build the Docker image	2026-12-10T15:07:31.3430010Z #14 25.49   npm audit fix --force
+build	Build the Docker image	2026-12-10T15:07:31.3430481Z #14 25.49 
+build	Build the Docker image	2026-12-10T15:07:31.3430861Z #14 25.49 Run `npm audit` for details.
+build	Build the Docker image	2026-12-10T15:07:31.3431729Z #14 25.49 npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+build	Build the Docker image	2026-12-10T15:07:31.3432963Z #14 25.49 npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+build	Build the Docker image	2026-12-10T15:07:31.3434588Z #14 25.49 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+build	Build the Docker image	2026-12-10T15:07:31.3435659Z #14 25.49 npm warn install-scripts   lmdb@3.5.6 (install: node-gyp-build-optional-packages)
+build	Build the Docker image	2026-12-10T15:07:31.3437095Z #14 25.49 npm warn install-scripts   msgpackr-extract@3.0.4 (install: node-gyp-build-optional-packages)
+build	Build the Docker image	2026-12-10T15:07:31.3438029Z #14 25.49 npm warn install-scripts
+build	Build the Docker image	2026-12-10T15:07:31.3439003Z #14 25.49 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+build	Build the Docker image	2026-12-10T15:07:31.3488380Z #14 25.64 
+build	Build the Docker image	2026-12-10T15:07:31.3488979Z #14 25.64 > juice-shop@20.5.0 build:frontend
+build	Build the Docker image	2026-12-10T15:07:31.3489731Z #14 25.64 > cd frontend && npm run build
+build	Build the Docker image	2026-12-10T15:07:31.3490251Z #14 25.64 
+build	Build the Docker image	2026-12-10T15:07:31.4593849Z #14 25.76 
+build	Build the Docker image	2026-12-10T15:07:31.4595005Z #14 25.76 > frontend@20.5.0 build
+build	Build the Docker image	2026-12-10T15:07:31.4596482Z #14 25.76 > ng build --configuration production && npm run sbom
+build	Build the Docker image	2026-12-10T15:07:31.4597473Z #14 25.76 
+build	Build the Docker image	2026-12-10T15:07:32.1370578Z #14 26.43 ❯ Building...
+build	Build the Docker image	2026-12-10T15:07:47.4883140Z #14 41.78 ✔ Building...
+build	Build the Docker image	2026-12-10T15:07:47.6516257Z #14 41.79 Initial chunk files                         | Names                           |  Raw size | Estimated transfer size
+build	Build the Docker image	2026-12-10T15:07:47.6518223Z #14 41.79 main.js                                     | main                            |   1.27 MB |               243.71 kB
+build	Build the Docker image	2026-12-10T15:07:47.6520792Z #14 41.79 chunk-ChpS9ZCw.js                           | -                               | 367.62 kB |                92.93 kB
+build	Build the Docker image	2026-12-10T15:07:47.6523041Z #14 41.79 styles.css                                  | styles                          | 157.56 kB |                17.24 kB
+build	Build the Docker image	2026-12-10T15:07:47.6524666Z #14 41.79 chunk-DUxhVIAN.js                           | -                               | 148.95 kB |                34.66 kB
+build	Build the Docker image	2026-12-10T15:07:47.6526025Z #14 41.79 polyfills.js                                | polyfills                       |  34.59 kB |                11.33 kB
+build	Build the Docker image	2026-12-10T15:07:47.6527797Z #14 41.79 scripts.js                                  | scripts                         |  20.70 kB |                 6.09 kB
+build	Build the Docker image	2026-12-10T15:07:47.6528859Z #14 41.79 chunk-DBPdFzgj.js                           | -                               |   2.46 kB |                 1.09 kB
+build	Build the Docker image	2026-12-10T15:07:47.6529941Z #14 41.79 rolldown-runtime-BoHGiXSq.js                | -                               | 250 bytes |               250 bytes
+build	Build the Docker image	2026-12-10T15:07:47.6530737Z #14 41.79 
+build	Build the Docker image	2026-12-10T15:07:47.6531326Z #14 41.79                                             | Initial total                   |   2.01 MB |               407.31 kB
+build	Build the Docker image	2026-12-10T15:07:47.6532040Z #14 41.79 
+build	Build the Docker image	2026-12-10T15:07:47.6532676Z #14 41.79 Lazy chunk files                            | Names                           |  Raw size | Estimated transfer size
+build	Build the Docker image	2026-12-10T15:07:47.6533730Z #14 41.79 chunk-DLd71CGW.js                           | -                               | 521.82 kB |               149.98 kB
+build	Build the Docker image	2026-12-10T15:07:47.6534805Z #14 41.79 chunk-efcD3uPo.js                           | -                               | 481.05 kB |               133.20 kB
+build	Build the Docker image	2026-12-10T15:07:47.6536004Z #14 41.79 recycle.component-JGiJ1XBA.js               | recycle-component               | 100.22 kB |                19.36 kB
+build	Build the Docker image	2026-12-10T15:07:47.6537520Z #14 41.79 about.component-IIqZi-j4.js                 | about-component                 |  90.73 kB |                19.32 kB
+build	Build the Docker image	2026-12-10T15:07:47.6538971Z #14 41.79 coding-challenge-page.component-BOWkjkOR.js | coding-challenge-page-component |  45.03 kB |                13.35 kB
+build	Build the Docker image	2026-12-10T15:07:47.6540390Z #14 41.79 hacking-instructor-DbmTMcjp.js              | index                           |  36.68 kB |                 9.25 kB
+build	Build the Docker image	2026-12-10T15:07:47.6541701Z #14 41.79 web3-sandbox.module-DhjOzxRO.js             | web3-sandbox-module             |  17.65 kB |                 5.59 kB
+build	Build the Docker image	2026-12-10T15:07:47.6543358Z #14 41.79 faucet.module-CoXa6ab1.js                   | faucet-module                   |  12.52 kB |                 3.92 kB
+build	Build the Docker image	2026-12-10T15:07:47.6544611Z #14 41.79 confetti-CBIxuiwe.js                        | index                           |  11.21 kB |                 4.09 kB
+build	Build the Docker image	2026-12-10T15:07:47.6545719Z #14 41.79 chunk-LgKEbQmx.js                           | -                               |   9.28 kB |               870 bytes
+build	Build the Docker image	2026-12-10T15:07:47.6547083Z #14 41.79 wallet-web3.module-DwWXfKLX.js              | wallet-web3-module              |   7.50 kB |                 2.79 kB
+build	Build the Docker image	2026-12-10T15:07:47.6547929Z #14 41.79 
+build	Build the Docker image	2026-12-10T15:07:47.6548731Z #14 41.79 Application bundle generation complete. [15.351 seconds] - 2026-12-10T15:07:47.486Z
+build	Build the Docker image	2026-12-10T15:07:47.6549517Z #14 41.79 
+build	Build the Docker image	2026-12-10T15:07:47.6550024Z #14 41.80 Output location: /juice-shop/frontend/dist/frontend
+build	Build the Docker image	2026-12-10T15:07:47.6550628Z #14 41.80 
+build	Build the Docker image	2026-12-10T15:07:48.0386707Z #14 42.33 
+build	Build the Docker image	2026-12-10T15:07:48.0387591Z #14 42.33 > frontend@20.5.0 sbom
+build	Build the Docker image	2026-12-10T15:07:48.0388717Z #14 42.33 > cyclonedx-esbuild --output-reproducible --output-file dist/bom/bom.json dist/frontend/browser-stats.json
+build	Build the Docker image	2026-12-10T15:07:48.0389778Z #14 42.33 
+build	Build the Docker image	2026-12-10T15:07:49.0308835Z #14 43.33 LOG   | writing BOM to: dist/bom/bom.json
+build	Build the Docker image	2026-12-10T15:07:53.3773660Z #14 47.67 cypress.config.ts(1,30): error TS2307: Cannot find module 'cypress' or its corresponding type declarations.
+build	Build the Docker image	2026-12-10T15:07:53.5322411Z #14 47.67 cypress.config.ts(3,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5324586Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5326264Z #14 47.67 cypress.config.ts(7,72): error TS2307: Cannot find module './test/api/helpers/passkey' or its corresponding type declarations.
+build	Build the Docker image	2026-12-10T15:07:53.5327935Z #14 47.67 cypress.config.ts(36,14): error TS7006: Parameter 'product' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5329781Z #14 47.67 cypress.config.ts(54,14): error TS7006: Parameter 'product' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5331468Z #14 47.67 data/datacreator.ts(29,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5333475Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5334882Z #14 47.67 data/datacreator.ts(335,56): error TS7006: Parameter 'product' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5336098Z #14 47.67 data/datacreator.ts(335,65): error TS7006: Parameter 'index' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5337570Z #14 47.67 data/datacreator.ts(356,75): error TS7006: Parameter 'memory' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5338766Z #14 47.67 data/datacreator.ts(395,82): error TS7006: Parameter 'product' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5340241Z #14 47.67 data/datacreator.ts(411,54): error TS7031: Binding element 'useForChristmasSpecialChallenge' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5341900Z #14 47.67 data/datacreator.ts(412,57): error TS7031: Binding element 'keywordsForPastebinDataLeakChallenge' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5343591Z #14 47.67 data/datacreator.ts(413,54): error TS7031: Binding element 'urlForProductTamperingChallenge' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5345241Z #14 47.67 data/datacreator.ts(414,63): error TS7031: Binding element 'fileForRetrieveBlueprintChallenge' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5347404Z #14 47.67 data/staticData.ts(3,26): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5349286Z #14 47.67   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5352075Z #14 47.67 data/staticData.ts(64,10): error TS2352: Conversion of type 'string | Logger' to type 'StaticUser[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+build	Build the Docker image	2026-12-10T15:07:53.5354472Z #14 47.67   Type 'Logger' is missing the following properties from type 'StaticUser[]': length, pop, concat, join, and 18 more.
+build	Build the Docker image	2026-12-10T15:07:53.5356978Z #14 47.67 data/staticData.ts(84,10): error TS2352: Conversion of type 'string | Logger' to type 'StaticChallenge[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+build	Build the Docker image	2026-12-10T15:07:53.5359349Z #14 47.67   Type 'Logger' is missing the following properties from type 'StaticChallenge[]': length, pop, concat, join, and 18 more.
+build	Build the Docker image	2026-12-10T15:07:53.5361683Z #14 47.67 data/staticData.ts(95,10): error TS2352: Conversion of type 'string | Logger' to type 'StaticDelivery[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+build	Build the Docker image	2026-12-10T15:07:53.5364074Z #14 47.67   Type 'Logger' is missing the following properties from type 'StaticDelivery[]': length, pop, concat, join, and 18 more.
+build	Build the Docker image	2026-12-10T15:07:53.5366513Z #14 47.67 data/staticData.ts(102,10): error TS2352: Conversion of type 'string | Logger' to type 'StaticSecurityQuestions[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+build	Build the Docker image	2026-12-10T15:07:53.5369122Z #14 47.67   Type 'Logger' is missing the following properties from type 'StaticSecurityQuestions[]': length, pop, concat, join, and 18 more.
+build	Build the Docker image	2026-12-10T15:07:53.5371329Z #14 47.67 data/staticData.ts(107,10): error TS2352: Conversion of type 'string | Logger' to type 'StaticTagGroups' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+build	Build the Docker image	2026-12-10T15:07:53.5373690Z #14 47.67   Type 'Logger' is not comparable to type 'StaticTagGroups'.
+build	Build the Docker image	2026-12-10T15:07:53.5374564Z #14 47.67     Index signature for type 'string' is missing in type 'Logger'.
+build	Build the Docker image	2026-12-10T15:07:53.5376099Z #14 47.67 lib/antiCheat.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5379144Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5380983Z #14 47.67 lib/antiCheat.ts(15,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5382865Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5384808Z #14 47.67 lib/challengeUtils.ts(1,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5386704Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5388898Z #14 47.67 lib/challengeUtils.ts(5,26): error TS7016: Could not find a declaration file for module 'sanitize-html'. '/juice-shop/node_modules/sanitize-html/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5390996Z #14 47.67   Try `npm i --save-dev @types/sanitize-html` if it exists or add a new declaration (.d.ts) file containing `declare module 'sanitize-html';`
+build	Build the Docker image	2026-12-10T15:07:53.5392902Z #14 47.67 lib/insecurity.ts(8,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5395171Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5397354Z #14 47.67 lib/insecurity.ts(10,24): error TS7016: Could not find a declaration file for module 'express-jwt'. '/juice-shop/node_modules/express-jwt/lib/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5399390Z #14 47.67   Try `npm i --save-dev @types/express-jwt` if it exists or add a new declaration (.d.ts) file containing `declare module 'express-jwt';`
+build	Build the Docker image	2026-12-10T15:07:53.5401379Z #14 47.67 lib/insecurity.ts(11,17): error TS7016: Could not find a declaration file for module 'jsonwebtoken'. '/juice-shop/node_modules/jsonwebtoken/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5403388Z #14 47.67   Try `npm i --save-dev @types/jsonwebtoken` if it exists or add a new declaration (.d.ts) file containing `declare module 'jsonwebtoken';`
+build	Build the Docker image	2026-12-10T15:07:53.5405268Z #14 47.67 lib/insecurity.ts(12,17): error TS7016: Could not find a declaration file for module 'jws'. '/juice-shop/node_modules/jws/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5407299Z #14 47.67   Try `npm i --save-dev @types/jws` if it exists or add a new declaration (.d.ts) file containing `declare module 'jws';`
+build	Build the Docker image	2026-12-10T15:07:53.5409246Z #14 47.67 lib/insecurity.ts(13,29): error TS7016: Could not find a declaration file for module 'sanitize-html'. '/juice-shop/node_modules/sanitize-html/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5411267Z #14 47.67   Try `npm i --save-dev @types/sanitize-html` if it exists or add a new declaration (.d.ts) file containing `declare module 'sanitize-html';`
+build	Build the Docker image	2026-12-10T15:07:53.5413262Z #14 47.67 lib/scripts/lintConfig.ts(12,18): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5415218Z #14 47.67   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5418028Z #14 47.67 lib/startup/customizeApplication.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5420018Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5422010Z #14 47.67 lib/startup/customizeEasterEgg.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5423960Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5425993Z #14 47.67 lib/startup/registerWebsocketEvents.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5428216Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5430168Z #14 47.67 lib/startup/validateConfig.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5432124Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5437225Z #14 47.67 lib/startup/validateConfig.ts(32,50): error TS2345: Argument of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[] | undefined' is not assignable to parameter of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5443232Z #14 47.67   Type 'undefined' is not assignable to type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5449377Z #14 47.67 lib/startup/validateConfig.ts(33,54): error TS2345: Argument of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[] | undefined' is not assignable to parameter of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5455281Z #14 47.67   Type 'undefined' is not assignable to type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5461301Z #14 47.67 lib/startup/validateConfig.ts(34,42): error TS2345: Argument of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[] | undefined' is not assignable to parameter of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5467812Z #14 47.67   Type 'undefined' is not assignable to type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5473763Z #14 47.67 lib/startup/validateConfig.ts(35,54): error TS2345: Argument of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[] | undefined' is not assignable to parameter of type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5479881Z #14 47.67   Type 'undefined' is not assignable to type '{ name: string; price: number; description: string; image: string; alternateImages?: ({ file: string; format: string; density: string; } | { file: string; format: string; width: string; })[] | undefined; ... 9 more ...; exifForBlueprintChallenge?: string[] | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5486434Z #14 47.67 lib/startup/validateConfig.ts(36,50): error TS2345: Argument of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[] | undefined' is not assignable to parameter of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5494390Z #14 47.67   Type 'undefined' is not assignable to type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5501772Z #14 47.67 lib/startup/validateConfig.ts(37,54): error TS2345: Argument of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[] | undefined' is not assignable to parameter of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5507355Z #14 47.67   Type 'undefined' is not assignable to type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5512211Z #14 47.67 lib/startup/validateConfig.ts(38,42): error TS2345: Argument of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[] | undefined' is not assignable to parameter of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5518991Z #14 47.67   Type 'undefined' is not assignable to type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5523234Z #14 47.67 lib/startup/validateConfig.ts(39,54): error TS2345: Argument of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[] | undefined' is not assignable to parameter of type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5527193Z #14 47.67   Type 'undefined' is not assignable to type '{ image: string; caption: string; user?: string | undefined; geoStalkingMetaSecurityQuestion?: number | undefined; geoStalkingMetaSecurityAnswer?: string | undefined; geoStalkingVisualSecurityQuestion?: number | undefined; geoStalkingVisualSecurityAnswer?: string | undefined; }[]'.
+build	Build the Docker image	2026-12-10T15:07:53.5529353Z #14 47.67 lib/startup/validateDependencies.ts(8,20): error TS7016: Could not find a declaration file for module 'semver'. '/juice-shop/node_modules/semver/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5530486Z #14 47.67   Try `npm i --save-dev @types/semver` if it exists or add a new declaration (.d.ts) file containing `declare module 'semver';`
+build	Build the Docker image	2026-12-10T15:07:53.5531613Z #14 47.67 lib/startup/validateDependenciesBasic.ts(10,18): error TS7016: Could not find a declaration file for module 'semver'. '/juice-shop/node_modules/semver/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5532732Z #14 47.67   Try `npm i --save-dev @types/semver` if it exists or add a new declaration (.d.ts) file containing `declare module 'semver';`
+build	Build the Docker image	2026-12-10T15:07:53.5533821Z #14 47.67 lib/startup/validatePreconditions.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5535221Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5536279Z #14 47.67 lib/startup/validatePreconditions.ts(13,20): error TS7016: Could not find a declaration file for module 'semver'. '/juice-shop/node_modules/semver/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5537577Z #14 47.67   Try `npm i --save-dev @types/semver` if it exists or add a new declaration (.d.ts) file containing `declare module 'semver';`
+build	Build the Docker image	2026-12-10T15:07:53.5538878Z #14 47.67 lib/terraformCustomization.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5540699Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5541916Z #14 47.67 lib/utils.ts(11,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5543115Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5544107Z #14 47.67 lib/utils.ts(14,22): error TS7016: Could not find a declaration file for module 'clarinet'. '/juice-shop/node_modules/clarinet/clarinet.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5545131Z #14 47.67   Try `npm i --save-dev @types/clarinet` if it exists or add a new declaration (.d.ts) file containing `declare module 'clarinet';`
+build	Build the Docker image	2026-12-10T15:07:53.5546136Z #14 47.67 lib/webhook.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5547436Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5548429Z #14 47.67 models/user.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5549398Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5550365Z #14 47.67 routes/2fa.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5551318Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5552265Z #14 47.67 routes/2fa.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5553401Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5554721Z #14 47.67 routes/address.ts(6,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5555742Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5556904Z #14 47.67 routes/angular.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5557910Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5558959Z #14 47.67 routes/appConfiguration.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5560203Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5561219Z #14 47.67 routes/appConfiguration.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5562244Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5563262Z #14 47.67 routes/appVersion.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5564255Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5565415Z #14 47.67 routes/appVersion.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5566404Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5567700Z #14 47.67 routes/authenticatedUsers.ts(5,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5568724Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5569792Z #14 47.67 routes/authenticatedUsers.ts(7,24): error TS7016: Could not find a declaration file for module 'jsonwebtoken'. '/juice-shop/node_modules/jsonwebtoken/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5570918Z #14 47.67   Try `npm i --save-dev @types/jsonwebtoken` if it exists or add a new declaration (.d.ts) file containing `declare module 'jsonwebtoken';`
+build	Build the Docker image	2026-12-10T15:07:53.5571937Z #14 47.67 routes/b2bOrder.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5572937Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5573912Z #14 47.67 routes/basket.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5574877Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5576262Z #14 47.67 routes/basketItems.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5577371Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5578352Z #14 47.67 routes/captcha.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5579556Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5580577Z #14 47.67 routes/changePassword.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5581579Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5582555Z #14 47.67 routes/chat.ts(6,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5583509Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5584483Z #14 47.67 routes/chat.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5585443Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5586569Z #14 47.67 routes/checkKeys.ts(1,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5587877Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5589045Z #14 47.67 routes/continueCode.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5590043Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5591046Z #14 47.67 routes/countryMapping.ts(6,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5592107Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5593320Z #14 47.67 routes/countryMapping.ts(8,26): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5594347Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5595312Z #14 47.67 routes/coupon.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5596287Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5597517Z #14 47.67 routes/createProductReviews.ts(6,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5598560Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5599703Z #14 47.67 routes/currentUser.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5600694Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5601682Z #14 47.67 routes/dataErasure.ts(5,73): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5602673Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5603677Z #14 47.67 routes/dataErasure.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5604687Z #14 47.67   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5606074Z #14 47.67 routes/dataErasure.ts(110,15): error TS7006: Parameter 'error' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5607342Z #14 47.67 routes/dataErasure.ts(110,22): error TS7006: Parameter 'html' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5608838Z #14 47.67 routes/dataExport.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5609890Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5610889Z #14 47.67 routes/delivery.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5611892Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5613064Z #14 47.67 routes/deluxe.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5614034Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5615025Z #14 47.67 routes/easterEgg.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5616007Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5617250Z #14 47.67 routes/fileServer.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5618254Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5619245Z #14 47.67 routes/fileUpload.ts(10,18): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5620227Z #14 47.67   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5621229Z #14 47.67 routes/fileUpload.ts(11,22): error TS7016: Could not find a declaration file for module 'unzipper'. '/juice-shop/node_modules/unzipper/unzip.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5622252Z #14 47.67   Try `npm i --save-dev @types/unzipper` if it exists or add a new declaration (.d.ts) file containing `declare module 'unzipper';`
+build	Build the Docker image	2026-12-10T15:07:53.5623392Z #14 47.67 routes/fileUpload.ts(12,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5624389Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5625388Z #14 47.67 routes/imageCaptcha.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5626377Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5627622Z #14 47.67 routes/keyServer.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5628612Z #14 47.67   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5629590Z #14 47.68 routes/languages.ts(8,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5630564Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5631580Z #14 47.68 routes/likeProductReviews.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5632602Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5633612Z #14 47.68 routes/logfileServer.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5634785Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5635781Z #14 47.68 routes/login.ts(5,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5636879Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5638099Z #14 47.68 routes/login.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5639088Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5640068Z #14 47.68 routes/memory.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5641044Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5642068Z #14 47.68 routes/metrics.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5643058Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5644053Z #14 47.68 routes/metrics.ts(16,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5645047Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5645991Z #14 47.68 routes/metrics.ts(89,39): error TS7006: Parameter 'ignoredUserAgent' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5647103Z #14 47.68 routes/nftMint.ts(1,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5648091Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5649076Z #14 47.68 routes/order.ts(8,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5650060Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5651030Z #14 47.68 routes/order.ts(9,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5652000Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5653012Z #14 47.68 routes/order.ts(42,57): error TS7016: Could not find a declaration file for module 'pdfkit'. '/juice-shop/node_modules/pdfkit/js/pdfkit.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5653996Z #14 47.68   Try `npm i --save-dev @types/pdfkit` if it exists or add a new declaration (.d.ts) file containing `declare module 'pdfkit';`
+build	Build the Docker image	2026-12-10T15:07:53.5655007Z #14 47.68 routes/orderHistory.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5656024Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5657464Z #14 47.68 routes/passkey.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5658498Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5659471Z #14 47.68 routes/passkey.ts(8,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5660925Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5661974Z #14 47.68 routes/passkey.ts(9,17): error TS7016: Could not find a declaration file for module 'jsonwebtoken'. '/juice-shop/node_modules/jsonwebtoken/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5663230Z #14 47.68   Try `npm i --save-dev @types/jsonwebtoken` if it exists or add a new declaration (.d.ts) file containing `declare module 'jsonwebtoken';`
+build	Build the Docker image	2026-12-10T15:07:53.5664228Z #14 47.68 routes/passkey.ts(10,17): error TS7016: Could not find a declaration file for module 'jws'. '/juice-shop/node_modules/jws/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5665155Z #14 47.68   Try `npm i --save-dev @types/jws` if it exists or add a new declaration (.d.ts) file containing `declare module 'jws';`
+build	Build the Docker image	2026-12-10T15:07:53.5666111Z #14 47.68 routes/payment.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5667370Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5668390Z #14 47.68 routes/premiumReward.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5669562Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5670587Z #14 47.68 routes/privacyPolicyProof.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5671611Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5672652Z #14 47.68 routes/profileImageFileUpload.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5673723Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5674974Z #14 47.68 routes/profileImageUrlUpload.ts(9,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5676315Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5677952Z #14 47.68 routes/quarantineServer.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5679070Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5680132Z #14 47.68 routes/recycles.ts(6,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5681334Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5682610Z #14 47.68 routes/redirect.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5695204Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5697236Z #14 47.68 routes/repeatNotification.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5698648Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5699747Z #14 47.68 routes/resetPassword.ts(6,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5700846Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5701879Z #14 47.68 routes/resetPassword.ts(7,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5702931Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5703969Z #14 47.68 routes/restoreProgress.ts(7,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5704994Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5706229Z #14 47.68 routes/saveLoginIp.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5707557Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5708543Z #14 47.68 routes/search.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5709527Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5710558Z #14 47.68 routes/securityQuestion.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5711594Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5712635Z #14 47.68 routes/showProductReviews.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5713660Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5714625Z #14 47.68 routes/tags.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5715582Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5716571Z #14 47.68 routes/trackOrder.ts(8,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5717981Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5719016Z #14 47.68 routes/updateProductReviews.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5720236Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5721266Z #14 47.68 routes/updateUserProfile.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5722281Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5723343Z #14 47.68 routes/updateUserProfile.ts(13,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5724376Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5725372Z #14 47.68 routes/userProfile.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5726365Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5727583Z #14 47.68 routes/userProfile.ts(8,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5728848Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5729842Z #14 47.68 routes/userProfile.ts(89,33): error TS7016: Could not find a declaration file for module 'pug'. '/juice-shop/node_modules/pug/lib/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5730800Z #14 47.68   Try `npm i --save-dev @types/pug` if it exists or add a new declaration (.d.ts) file containing `declare module 'pug';`
+build	Build the Docker image	2026-12-10T15:07:53.5731754Z #14 47.68 routes/verify.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5732731Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5733754Z #14 47.68 routes/verify.ts(8,17): error TS7016: Could not find a declaration file for module 'jsonwebtoken'. '/juice-shop/node_modules/jsonwebtoken/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5734823Z #14 47.68   Try `npm i --save-dev @types/jsonwebtoken` if it exists or add a new declaration (.d.ts) file containing `declare module 'jsonwebtoken';`
+build	Build the Docker image	2026-12-10T15:07:53.5735839Z #14 47.68 routes/verify.ts(9,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5737146Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5738090Z #14 47.68 routes/verify.ts(10,17): error TS7016: Could not find a declaration file for module 'jws'. '/juice-shop/node_modules/jws/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5739002Z #14 47.68   Try `npm i --save-dev @types/jws` if it exists or add a new declaration (.d.ts) file containing `declare module 'jws';`
+build	Build the Docker image	2026-12-10T15:07:53.5739708Z #14 47.68 routes/verify.ts(356,15): error TS7006: Parameter 'product' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5740468Z #14 47.68 routes/verify.ts(358,11): error TS7006: Parameter 'keyword' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5741395Z #14 47.68 routes/videoHandler.ts(7,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5742399Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5743388Z #14 47.68 routes/videoHandler.ts(8,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5744387Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5745633Z #14 47.68 routes/videoHandler.ts(68,33): error TS7016: Could not find a declaration file for module 'pug'. '/juice-shop/node_modules/pug/lib/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5746600Z #14 47.68   Try `npm i --save-dev @types/pug` if it exists or add a new declaration (.d.ts) file containing `declare module 'pug';`
+build	Build the Docker image	2026-12-10T15:07:53.5748153Z #14 47.68 routes/vulnCodeFixes.ts(2,18): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5749171Z #14 47.68   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5750176Z #14 47.68 routes/vulnCodeFixes.ts(3,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5751361Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5752375Z #14 47.68 routes/vulnCodeSnippet.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5753380Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5754386Z #14 47.68 routes/vulnCodeSnippet.ts(7,18): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5755382Z #14 47.68   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5756345Z #14 47.68 routes/wallet.ts(6,64): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5757593Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5758589Z #14 47.68 routes/web3Wallet.ts(1,45): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5759893Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5760819Z #14 47.68 server.ts(5,18): error TS7016: Could not find a declaration file for module 'i18n'. '/juice-shop/node_modules/i18n/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5761732Z #14 47.68   Try `npm i --save-dev @types/i18n` if it exists or add a new declaration (.d.ts) file containing `declare module 'i18n';`
+build	Build the Docker image	2026-12-10T15:07:53.5762667Z #14 47.68 server.ts(8,18): error TS7016: Could not find a declaration file for module 'js-yaml'. '/juice-shop/node_modules/js-yaml/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5763770Z #14 47.68   Try `npm i --save-dev @types/js-yaml` if it exists or add a new declaration (.d.ts) file containing `declare module 'js-yaml';`
+build	Build the Docker image	2026-12-10T15:07:53.5764722Z #14 47.68 server.ts(9,20): error TS7016: Could not find a declaration file for module 'config'. '/juice-shop/node_modules/config/lib/config.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5765673Z #14 47.68   Try `npm i --save-dev @types/config` if it exists or add a new declaration (.d.ts) file containing `declare module 'config';`
+build	Build the Docker image	2026-12-10T15:07:53.5766605Z #14 47.68 server.ts(10,20): error TS7016: Could not find a declaration file for module 'morgan'. '/juice-shop/node_modules/morgan/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5767775Z #14 47.68   Try `npm i --save-dev @types/morgan` if it exists or add a new declaration (.d.ts) file containing `declare module 'morgan';`
+build	Build the Docker image	2026-12-10T15:07:53.5768710Z #14 47.68 server.ts(11,20): error TS7016: Could not find a declaration file for module 'multer'. '/juice-shop/node_modules/multer/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5769806Z #14 47.68   Try `npm i --save-dev @types/multer` if it exists or add a new declaration (.d.ts) file containing `declare module 'multer';`
+build	Build the Docker image	2026-12-10T15:07:53.5770787Z #14 47.68 server.ts(15,21): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5771746Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5772737Z #14 47.68 server.ts(17,24): error TS7016: Could not find a declaration file for module 'serve-index'. '/juice-shop/node_modules/serve-index/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5773903Z #14 47.68   Try `npm i --save-dev @types/serve-index` if it exists or add a new declaration (.d.ts) file containing `declare module 'serve-index';`
+build	Build the Docker image	2026-12-10T15:07:53.5774939Z #14 47.68 server.ts(20,25): error TS7016: Could not find a declaration file for module 'compression'. '/juice-shop/node_modules/compression/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5775966Z #14 47.68   Try `npm i --save-dev @types/compression` if it exists or add a new declaration (.d.ts) file containing `declare module 'compression';`
+build	Build the Docker image	2026-12-10T15:07:53.5777106Z #14 47.68 server.ts(23,26): error TS7016: Could not find a declaration file for module 'cookie-parser'. '/juice-shop/node_modules/cookie-parser/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5778158Z #14 47.68   Try `npm i --save-dev @types/cookie-parser` if it exists or add a new declaration (.d.ts) file containing `declare module 'cookie-parser';`
+build	Build the Docker image	2026-12-10T15:07:53.5779268Z #14 47.68 server.ts(25,23): error TS7016: Could not find a declaration file for module 'swagger-ui-express'. '/juice-shop/node_modules/swagger-ui-express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5780398Z #14 47.68   Try `npm i --save-dev @types/swagger-ui-express` if it exists or add a new declaration (.d.ts) file containing `declare module 'swagger-ui-express';`
+build	Build the Docker image	2026-12-10T15:07:53.5781435Z #14 47.68 server.ts(31,54): error TS7016: Could not find a declaration file for module 'express'. '/juice-shop/node_modules/express/index.js' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5782406Z #14 47.68   Try `npm i --save-dev @types/express` if it exists or add a new declaration (.d.ts) file containing `declare module 'express';`
+build	Build the Docker image	2026-12-10T15:07:53.5783075Z #14 47.68 server.ts(246,5): error TS2578: Unused '@ts-expect-error' directive.
+build	Build the Docker image	2026-12-10T15:07:53.5783559Z #14 47.68 server.ts(264,7): error TS2578: Unused '@ts-expect-error' directive.
+build	Build the Docker image	2026-12-10T15:07:53.5784099Z #14 47.68 server.ts(271,122): error TS7006: Parameter 'filename' implicitly has an 'any' type.
+build	Build the Docker image	2026-12-10T15:07:53.5784629Z #14 47.68 server.ts(346,5): error TS2578: Unused '@ts-expect-error' directive.
+build	Build the Docker image	2026-12-10T15:07:53.8219435Z #14 48.12 
+build	Build the Docker image	2026-12-10T15:07:53.8220611Z #14 48.12 added 586 packages, and audited 587 packages in 48s
+build	Build the Docker image	2026-12-10T15:07:54.0673797Z #14 48.12 
+build	Build the Docker image	2026-12-10T15:07:54.0674655Z #14 48.12 85 packages are looking for funding
+build	Build the Docker image	2026-12-10T15:07:54.0675302Z #14 48.12   run `npm fund` for details
+build	Build the Docker image	2026-12-10T15:07:54.0675792Z #14 48.21 
+build	Build the Docker image	2026-12-10T15:07:54.0676381Z #14 48.21 51 vulnerabilities (2 low, 17 moderate, 23 high, 9 critical)
+build	Build the Docker image	2026-12-10T15:07:54.0677532Z #14 48.21 
+build	Build the Docker image	2026-12-10T15:07:54.0678152Z #14 48.21 To address issues that do not require attention, run:
+build	Build the Docker image	2026-12-10T15:07:54.0678890Z #14 48.21   npm audit fix
+build	Build the Docker image	2026-12-10T15:07:54.0679381Z #14 48.21 
+build	Build the Docker image	2026-12-10T15:07:54.0680057Z #14 48.21 To address all issues possible (including breaking changes), run:
+build	Build the Docker image	2026-12-10T15:07:54.0681014Z #14 48.21   npm audit fix --force
+build	Build the Docker image	2026-12-10T15:07:54.0681566Z #14 48.21 
+build	Build the Docker image	2026-12-10T15:07:54.0682112Z #14 48.21 Some issues need review, and may require choosing
+build	Build the Docker image	2026-12-10T15:07:54.0682916Z #14 48.21 a different dependency.
+build	Build the Docker image	2026-12-10T15:07:54.0683505Z #14 48.21 
+build	Build the Docker image	2026-12-10T15:07:54.0684002Z #14 48.21 Run `npm audit` for details.
+build	Build the Docker image	2026-12-10T15:07:54.0685185Z #14 48.21 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+build	Build the Docker image	2026-12-10T15:07:54.0687138Z #14 48.21 npm warn install-scripts   sqlite3@5.1.7 (install: prebuild-install -r napi || node-gyp rebuild)
+build	Build the Docker image	2026-12-10T15:07:54.0688365Z #14 48.21 npm warn install-scripts
+build	Build the Docker image	2026-12-10T15:07:54.0689406Z #14 48.21 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+build	Build the Docker image	2026-12-10T15:07:54.9390259Z #14 DONE 49.2s
+build	Build the Docker image	2026-12-10T15:07:55.0901602Z 
+build	Build the Docker image	2026-12-10T15:07:55.0902477Z #15 [installer  7/17] RUN rm -rf frontend/node_modules
+build	Build the Docker image	2026-12-10T15:07:57.1339077Z #15 DONE 2.2s
+build	Build the Docker image	2026-12-10T15:07:57.2934235Z 
+build	Build the Docker image	2026-12-10T15:07:57.2934997Z #16 [installer  8/17] RUN rm -rf frontend/.angular
+build	Build the Docker image	2026-12-10T15:07:57.2936031Z #16 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:57.2936236Z 
+build	Build the Docker image	2026-12-10T15:07:57.2936514Z #17 [installer  9/17] RUN rm -rf frontend/src/assets
+build	Build the Docker image	2026-12-10T15:07:57.2937243Z #17 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:57.4376062Z 
+build	Build the Docker image	2026-12-10T15:07:57.4376888Z #18 [installer 10/17] RUN mkdir logs
+build	Build the Docker image	2026-12-10T15:07:57.4377493Z #18 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:57.4377727Z 
+build	Build the Docker image	2026-12-10T15:07:57.4377973Z #19 [installer 11/17] RUN chown -R 65532 logs
+build	Build the Docker image	2026-12-10T15:07:57.4378567Z #19 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:57.5906381Z 
+build	Build the Docker image	2026-12-10T15:07:57.5907493Z #20 [installer 12/17] RUN chgrp -R 0 ftp/ frontend/dist/ logs/ data/ i18n/
+build	Build the Docker image	2026-12-10T15:07:58.0189073Z #20 DONE 0.6s
+build	Build the Docker image	2026-12-10T15:07:58.1701228Z 
+build	Build the Docker image	2026-12-10T15:07:58.1702309Z #21 [installer 13/17] RUN chmod -R g=u ftp/ frontend/dist/ logs/ data/ i18n/
+build	Build the Docker image	2026-12-10T15:07:58.6102982Z #21 DONE 0.6s
+build	Build the Docker image	2026-12-10T15:07:58.7522494Z 
+build	Build the Docker image	2026-12-10T15:07:58.7526147Z #22 [installer 14/17] RUN rm ftp/legal.md || true
+build	Build the Docker image	2026-12-10T15:07:58.7527620Z #22 0.069 rm: cannot remove 'ftp/legal.md': No such file or directory
+build	Build the Docker image	2026-12-10T15:07:58.7528263Z #22 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:58.7528478Z 
+build	Build the Docker image	2026-12-10T15:07:58.7528664Z #23 [installer 15/17] RUN rm i18n/*.json || true
+build	Build the Docker image	2026-12-10T15:07:58.7529293Z #23 0.066 rm: cannot remove 'i18n/*.json': No such file or directory
+build	Build the Docker image	2026-12-10T15:07:58.9090054Z #23 DONE 0.1s
+build	Build the Docker image	2026-12-10T15:07:58.9090651Z 
+build	Build the Docker image	2026-12-10T15:07:58.9091393Z #24 [installer 16/17] RUN npm install -g @cyclonedx/cyclonedx-npm@^2.0.0||^3.0.0||^4.0.0
+build	Build the Docker image	2026-12-10T15:08:02.7109656Z #24 3.953 npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+build	Build the Docker image	2026-12-10T15:08:03.2093089Z #24 4.451 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+build	Build the Docker image	2026-12-10T15:09:01.3727365Z #24 62.61 
+build	Build the Docker image	2026-12-10T15:09:01.3728005Z #24 62.61 added 176 packages in 1m
+build	Build the Docker image	2026-12-10T15:09:01.3729034Z #24 62.61 
+build	Build the Docker image	2026-12-10T15:09:01.5948338Z #24 62.61 34 packages are looking for funding
+build	Build the Docker image	2026-12-10T15:09:01.5957906Z #24 62.61   run `npm fund` for details
+build	Build the Docker image	2026-12-10T15:09:01.5959101Z #24 62.62 npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+build	Build the Docker image	2026-12-10T15:09:01.5960821Z #24 62.62 npm warn install-scripts   libxmljs2@0.37.0 (install: prebuild-install || node-gyp rebuild)
+build	Build the Docker image	2026-12-10T15:09:01.5961769Z #24 62.62 npm warn install-scripts
+build	Build the Docker image	2026-12-10T15:09:01.5963393Z #24 62.62 npm warn install-scripts Run `npm install -g --allow-scripts=libxmljs2` to allow these scripts once, or `npm config set allow-scripts=libxmljs2 --location=user` to allow them for all global installs.
+build	Build the Docker image	2026-12-10T15:09:01.5965249Z #24 DONE 62.7s
+build	Build the Docker image	2026-12-10T15:09:01.5965483Z 
+build	Build the Docker image	2026-12-10T15:09:01.5965685Z #25 [installer 17/17] RUN npm run sbom
+build	Build the Docker image	2026-12-10T15:09:01.7080980Z #25 0.263 
+build	Build the Docker image	2026-12-10T15:09:01.7082036Z #25 0.263 > juice-shop@20.5.0 sbom
+build	Build the Docker image	2026-12-10T15:09:01.7083355Z #25 0.263 > cyclonedx-npm --omit=dev --output-format=JSON --output-file=bom.json
+build	Build the Docker image	2026-12-10T15:09:01.7084099Z #25 0.263 
+build	Build the Docker image	2026-12-10T15:09:03.2909851Z #25 DONE 1.8s
+build	Build the Docker image	2026-12-10T15:09:05.7212586Z 
+build	Build the Docker image	2026-12-10T15:09:05.7213608Z #26 [stage-1 3/3] COPY --from=installer --chown=65532:0 /juice-shop .
+build	Build the Docker image	2026-12-10T15:09:08.5020610Z #26 DONE 2.8s
+build	Build the Docker image	2026-12-10T15:09:08.5357992Z 
+build	Build the Docker image	2026-12-10T15:09:08.5358308Z #27 resolving provenance for metadata file
+build	Build the Docker image	2026-12-10T15:09:08.5358943Z #27 DONE 0.0s
+build	Build the Docker image	2026-12-10T15:09:08.5360300Z WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load
+build	Build the Docker image	2026-12-10T15:09:08.5473984Z ##[group]Metadata
+build	Build the Docker image	2026-12-10T15:09:08.5474458Z {
+build	Build the Docker image	2026-12-10T15:09:08.5474854Z   "buildx.build.provenance": {
+build	Build the Docker image	2026-12-10T15:09:08.5475245Z     "builder": {
+build	Build the Docker image	2026-12-10T15:09:08.5475831Z       "id": "https://github.com/henriquePonte/LES-DevSecOps/actions/runs/48576070807"
+build	Build the Docker image	2026-12-10T15:09:08.5477125Z     },
+build	Build the Docker image	2026-12-10T15:09:08.5477619Z     "buildType": "https://mobyproject.org/buildkit@v1",
+build	Build the Docker image	2026-12-10T15:09:08.5478180Z     "materials": [
+build	Build the Docker image	2026-12-10T15:09:08.5478512Z       {
+build	Build the Docker image	2026-12-10T15:09:08.5478911Z         "uri": "pkg:docker/node@24?platform=linux%2Famd64",
+build	Build the Docker image	2026-12-10T15:09:08.5479427Z         "digest": {
+build	Build the Docker image	2026-12-10T15:09:08.5480048Z           "sha256": "2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624"
+build	Build the Docker image	2026-12-10T15:09:08.5480825Z         }
+build	Build the Docker image	2026-12-10T15:09:08.5481218Z       },
+build	Build the Docker image	2026-12-10T15:09:08.5481573Z       {
+build	Build the Docker image	2026-12-10T15:09:08.5482311Z         "uri": "pkg:docker/gcr.io/distroless/nodejs24-debian13@latest?platform=linux%2Famd64",
+build	Build the Docker image	2026-12-10T15:09:08.5483381Z         "digest": {
+build	Build the Docker image	2026-12-10T15:09:08.5484151Z           "sha256": "51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55"
+build	Build the Docker image	2026-12-10T15:09:08.5484960Z         }
+build	Build the Docker image	2026-12-10T15:09:08.5485275Z       }
+build	Build the Docker image	2026-12-10T15:09:08.5485607Z     ],
+build	Build the Docker image	2026-12-10T15:09:08.5485984Z     "invocation": {
+build	Build the Docker image	2026-12-10T15:09:08.5486397Z       "configSource": {
+build	Build the Docker image	2026-12-10T15:09:08.5487645Z         "entryPoint": "Dockerfile"
+build	Build the Docker image	2026-12-10T15:09:08.5488206Z       },
+build	Build the Docker image	2026-12-10T15:09:08.5488615Z       "parameters": {
+build	Build the Docker image	2026-12-10T15:09:08.5488991Z         "frontend": "dockerfile.v0",
+build	Build the Docker image	2026-12-10T15:09:08.5489298Z         "locals": [
+build	Build the Docker image	2026-12-10T15:09:08.5489529Z           {
+build	Build the Docker image	2026-12-10T15:09:08.5489732Z             "name": "context"
+build	Build the Docker image	2026-12-10T15:09:08.5489991Z           },
+build	Build the Docker image	2026-12-10T15:09:08.5490194Z           {
+build	Build the Docker image	2026-12-10T15:09:08.5490389Z             "name": "dockerfile"
+build	Build the Docker image	2026-12-10T15:09:08.5490650Z           }
+build	Build the Docker image	2026-12-10T15:09:08.5490832Z         ],
+build	Build the Docker image	2026-12-10T15:09:08.5491045Z         "root": {
+build	Build the Docker image	2026-12-10T15:09:08.5491275Z           "configSource": {
+build	Build the Docker image	2026-12-10T15:09:08.5491520Z             "path": "Dockerfile"
+build	Build the Docker image	2026-12-10T15:09:08.5491777Z           },
+build	Build the Docker image	2026-12-10T15:09:08.5491991Z           "request": {
+build	Build the Docker image	2026-12-10T15:09:08.5492224Z             "args": {
+build	Build the Docker image	2026-12-10T15:09:08.5492488Z               "vcs:localdir:context": ".",
+build	Build the Docker image	2026-12-10T15:09:08.5492839Z               "vcs:localdir:dockerfile": ".",
+build	Build the Docker image	2026-12-10T15:09:08.5493497Z               "vcs:revision": "f92ce77535c88ec208c4981913eb8b218b6f8538",
+build	Build the Docker image	2026-12-10T15:09:08.5493959Z               "vcs:source": "https://github.com/henriquePonte/LES-DevSecOps"
+build	Build the Docker image	2026-12-10T15:09:08.5494329Z             }
+build	Build the Docker image	2026-12-10T15:09:08.5494534Z           }
+build	Build the Docker image	2026-12-10T15:09:08.5494726Z         },
+build	Build the Docker image	2026-12-10T15:09:08.5494944Z         "compatibilityVersion": 30
+build	Build the Docker image	2026-12-10T15:09:08.5495231Z       },
+build	Build the Docker image	2026-12-10T15:09:08.5495422Z       "environment": {
+build	Build the Docker image	2026-12-10T15:09:08.5495665Z         "dockerfileVersion": "1.29.0",
+build	Build the Docker image	2026-12-10T15:09:08.5495951Z         "github_actor": "leonardoflorido",
+build	Build the Docker image	2026-12-10T15:09:08.5496239Z         "github_actor_id": "95412398",
+build	Build the Docker image	2026-12-10T15:09:08.5496508Z         "github_event_name": "push",
+build	Build the Docker image	2026-12-10T15:09:08.5497107Z         "github_event_payload": {
+build	Build the Docker image	2026-12-10T15:09:08.5497439Z           "after": "f92ce77535c88ec208c4981913eb8b218b6f8538",
+build	Build the Docker image	2026-12-10T15:09:08.5497801Z           "base_ref": null,
+build	Build the Docker image	2026-12-10T15:09:08.5498152Z           "before": "066c37be46e82b0044e4bd21859f5456b40e577c",
+build	Build the Docker image	2026-12-10T15:09:08.5498528Z           "commits": [
+build	Build the Docker image	2026-12-10T15:09:08.5498838Z             {
+build	Build the Docker image	2026-12-10T15:09:08.5499081Z               "author": {
+build	Build the Docker image	2026-12-10T15:09:08.5499407Z                 "email": "<redacted>",
+build	Build the Docker image	2026-12-10T15:09:08.5500058Z                 "name": "Leonardo Flórido",
+build	Build the Docker image	2026-12-10T15:09:08.5500393Z                 "username": "leonardoflorido"
+build	Build the Docker image	2026-12-10T15:09:08.5500685Z               },
+build	Build the Docker image	2026-12-10T15:09:08.5500920Z               "committer": {
+build	Build the Docker image	2026-12-10T15:09:08.5501219Z                 "email": "<redacted>",
+build	Build the Docker image	2026-12-10T15:09:08.5501625Z                 "name": "Leonardo Flórido",
+build	Build the Docker image	2026-12-10T15:09:08.5502328Z                 "username": "leonardoflorido"
+build	Build the Docker image	2026-12-10T15:09:08.5502860Z               },
+build	Build the Docker image	2026-12-10T15:09:08.5503266Z               "distinct": true,
+build	Build the Docker image	2026-12-10T15:09:08.5503832Z               "id": "f92ce77535c88ec208c4981913eb8b218b6f8538",
+build	Build the Docker image	2026-12-10T15:09:08.5505039Z               "message": "feat: Add initial CI workflow",
+build	Build the Docker image	2026-12-10T15:09:08.5505777Z               "timestamp": "2026-12-10T15:06:20Z",
+build	Build the Docker image	2026-12-10T15:09:08.5506432Z               "tree_id": "0e788492d9529b0cc7902278550674da5f29dff5",
+build	Build the Docker image	2026-12-10T15:09:08.5507869Z               "url": "https://github.com/henriquePonte/LES-DevSecOps/commit/f92ce77535c88ec208c4981913eb8b218b6f8538"
+build	Build the Docker image	2026-12-10T15:09:08.5508444Z             }
+build	Build the Docker image	2026-12-10T15:09:08.5508666Z           ],
+build	Build the Docker image	2026-12-10T15:09:08.5509121Z           "compare": "https://github.com/henriquePonte/LES-DevSecOps/compare/066c37be46e8...f92ce77535c8",
+build	Build the Docker image	2026-12-10T15:09:08.5509661Z           "created": false,
+build	Build the Docker image	2026-12-10T15:09:08.5509921Z           "deleted": false,
+build	Build the Docker image	2026-12-10T15:09:08.5510178Z           "forced": false,
+build	Build the Docker image	2026-12-10T15:09:08.5510430Z           "head_commit": {
+build	Build the Docker image	2026-12-10T15:09:08.5510679Z             "author": {
+build	Build the Docker image	2026-12-10T15:09:08.5510957Z               "email": "<redacted>",
+build	Build the Docker image	2026-12-10T15:09:08.5511402Z               "name": "Leonardo Flórido",
+build	Build the Docker image	2026-12-10T15:09:08.5512122Z               "username": "leonardoflorido"
+build	Build the Docker image	2026-12-10T15:09:08.5512664Z             },
+build	Build the Docker image	2026-12-10T15:09:08.5513071Z             "committer": {
+build	Build the Docker image	2026-12-10T15:09:08.5513629Z               "email": "<redacted>",
+build	Build the Docker image	2026-12-10T15:09:08.5514428Z               "name": "Leonardo Flórido",
+build	Build the Docker image	2026-12-10T15:09:08.5515030Z               "username": "leonardoflorido"
+build	Build the Docker image	2026-12-10T15:09:08.5515591Z             },
+build	Build the Docker image	2026-12-10T15:09:08.5516029Z             "distinct": true,
+build	Build the Docker image	2026-12-10T15:09:08.5516607Z             "id": "f92ce77535c88ec208c4981913eb8b218b6f8538",
+build	Build the Docker image	2026-12-10T15:09:08.5517573Z             "message": "feat: Add initial CI workflow",
+build	Build the Docker image	2026-12-10T15:09:08.5518234Z             "timestamp": "2026-12-10T15:06:20Z",
+build	Build the Docker image	2026-12-10T15:09:08.5518910Z             "tree_id": "0e788492d9529b0cc7902278550674da5f29dff5",
+build	Build the Docker image	2026-12-10T15:09:08.5520079Z             "url": "https://github.com/henriquePonte/LES-DevSecOps/commit/f92ce77535c88ec208c4981913eb8b218b6f8538"
+build	Build the Docker image	2026-12-10T15:09:08.5521487Z           },
+build	Build the Docker image	2026-12-10T15:09:08.5521887Z           "pusher": {
+build	Build the Docker image	2026-12-10T15:09:08.5522527Z             "email": "95412398+leonardoflorido@users.noreply.github.com",
+build	Build the Docker image	2026-12-10T15:09:08.5523281Z             "name": "leonardoflorido"
+build	Build the Docker image	2026-12-10T15:09:08.5523829Z           },
+build	Build the Docker image	2026-12-10T15:09:08.5524262Z           "ref": "refs/heads/main",
+build	Build the Docker image	2026-12-10T15:09:08.5524810Z           "repository": {
+build	Build the Docker image	2026-12-10T15:09:08.5525175Z             "allow_forking": true,
+build	Build the Docker image	2026-12-10T15:09:08.5525728Z             "archive_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/{archive_format}{/ref}",
+build	Build the Docker image	2026-12-10T15:09:08.5526347Z             "archived": false,
+build	Build the Docker image	2026-12-10T15:09:08.5527089Z             "assignees_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/assignees{/user}",
+build	Build the Docker image	2026-12-10T15:09:08.5527751Z             "blobs_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/git/blobs{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5528416Z             "branches_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/branches{/branch}",
+build	Build the Docker image	2026-12-10T15:09:08.5529046Z             "clone_url": "https://github.com/henriquePonte/LES-DevSecOps.git",
+build	Build the Docker image	2026-12-10T15:09:08.5529713Z             "collaborators_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/collaborators{/collaborator}",
+build	Build the Docker image	2026-12-10T15:09:08.5530481Z             "comments_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/comments{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5531151Z             "commits_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/commits{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5532431Z             "compare_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/compare/{base}...{head}",
+build	Build the Docker image	2026-12-10T15:09:08.5533549Z             "contents_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/contents/{+path}",
+build	Build the Docker image	2026-12-10T15:09:08.5534273Z             "contributors_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/contributors",
+build	Build the Docker image	2026-12-10T15:09:08.5535322Z             "created_at": 1796463337,
+build	Build the Docker image	2026-12-10T15:09:08.5535665Z             "default_branch": "main",
+build	Build the Docker image	2026-12-10T15:09:08.5536123Z             "deployments_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/deployments",
+build	Build the Docker image	2026-12-10T15:09:08.5536595Z             "description": null,
+build	Build the Docker image	2026-12-10T15:09:08.5537592Z             "disabled": false,
+build	Build the Docker image	2026-12-10T15:09:08.5538037Z             "downloads_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/downloads",
+build	Build the Docker image	2026-12-10T15:09:08.5538630Z             "events_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/events",
+build	Build the Docker image	2026-12-10T15:09:08.5539053Z             "fork": false,
+build	Build the Docker image	2026-12-10T15:09:08.5539280Z             "forks": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5539506Z             "forks_count": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5539878Z             "forks_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/forks",
+build	Build the Docker image	2026-12-10T15:09:08.5540333Z             "full_name": "henriquePonte/LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5540858Z             "git_commits_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/git/commits{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5541514Z             "git_refs_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/git/refs{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5542143Z             "git_tags_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/git/tags{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5542676Z             "git_url": "git://github.com/henriquePonte/LES-DevSecOps.git",
+build	Build the Docker image	2026-12-10T15:09:08.5543052Z             "has_discussions": false,
+build	Build the Docker image	2026-12-10T15:09:08.5543322Z             "has_downloads": true,
+build	Build the Docker image	2026-12-10T15:09:08.5543578Z             "has_issues": true,
+build	Build the Docker image	2026-12-10T15:09:08.5543819Z             "has_pages": false,
+build	Build the Docker image	2026-12-10T15:09:08.5544061Z             "has_projects": true,
+build	Build the Docker image	2026-12-10T15:09:08.5544323Z             "has_pull_requests": true,
+build	Build the Docker image	2026-12-10T15:09:08.5544582Z             "has_wiki": true,
+build	Build the Docker image	2026-12-10T15:09:08.5544929Z             "homepage": null,
+build	Build the Docker image	2026-12-10T15:09:08.5545310Z             "hooks_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/hooks",
+build	Build the Docker image	2026-12-10T15:09:08.5546005Z             "html_url": "https://github.com/henriquePonte/LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5546367Z             "id": 1484515423,
+build	Build the Docker image	2026-12-10T15:09:08.5546608Z             "is_template": false,
+build	Build the Docker image	2026-12-10T15:09:08.5547501Z             "issue_comment_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/issues/comments{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5548253Z             "issue_events_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/issues/events{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5548933Z             "issues_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/issues{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5549558Z             "keys_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/keys{/key_id}",
+build	Build the Docker image	2026-12-10T15:09:08.5550173Z             "labels_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/labels{/name}",
+build	Build the Docker image	2026-12-10T15:09:08.5550659Z             "language": "TypeScript",
+build	Build the Docker image	2026-12-10T15:09:08.5551106Z             "languages_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/languages",
+build	Build the Docker image	2026-12-10T15:09:08.5551557Z             "license": {
+build	Build the Docker image	2026-12-10T15:09:08.5551789Z               "key": "mit",
+build	Build the Docker image	2026-12-10T15:09:08.5552032Z               "name": "MIT License",
+build	Build the Docker image	2026-12-10T15:09:08.5552319Z               "node_id": "MDc6TGljZW5zZTEz",
+build	Build the Docker image	2026-12-10T15:09:08.5552600Z               "spdx_id": "MIT",
+build	Build the Docker image	2026-12-10T15:09:08.5552896Z               "url": "https://api.github.com/licenses/mit"
+build	Build the Docker image	2026-12-10T15:09:08.5553199Z             },
+build	Build the Docker image	2026-12-10T15:09:08.5553403Z             "master_branch": "main",
+build	Build the Docker image	2026-12-10T15:09:08.5553811Z             "merges_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/merges",
+build	Build the Docker image	2026-12-10T15:09:08.5554461Z             "milestones_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/milestones{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5554957Z             "mirror_url": null,
+build	Build the Docker image	2026-12-10T15:09:08.5555732Z             "name": "LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5556099Z             "node_id": "R_kgDOWHvoXw",
+build	Build the Docker image	2026-12-10T15:09:08.5557298Z             "notifications_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/notifications{?since,all,participating}",
+build	Build the Docker image	2026-12-10T15:09:08.5558297Z             "open_issues": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5558684Z             "open_issues_count": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5559093Z             "owner": {
+build	Build the Docker image	2026-12-10T15:09:08.5559635Z               "avatar_url": "https://avatars.githubusercontent.com/u/107682582?v=4",
+build	Build the Docker image	2026-12-10T15:09:08.5560419Z               "email": "107682582+henriquePonte@users.noreply.github.com",
+build	Build the Docker image	2026-12-10T15:09:08.5561273Z               "events_url": "https://api.github.com/users/henriquePonte/events{/privacy}",
+build	Build the Docker image	2026-12-10T15:09:08.5562213Z               "followers_url": "https://api.github.com/users/henriquePonte/followers",
+build	Build the Docker image	2026-12-10T15:09:08.5563193Z               "following_url": "https://api.github.com/users/henriquePonte/following{/other_user}",
+build	Build the Docker image	2026-12-10T15:09:08.5564202Z               "gists_url": "https://api.github.com/users/henriquePonte/gists{/gist_id}",
+build	Build the Docker image	2026-12-10T15:09:08.5564926Z               "gravatar_id": "",
+build	Build the Docker image	2026-12-10T15:09:08.5565453Z               "html_url": "https://github.com/henriquePonte",
+build	Build the Docker image	2026-12-10T15:09:08.5566016Z               "id": 107682582,
+build	Build the Docker image	2026-12-10T15:09:08.5566442Z               "login": "henriquePonte",
+build	Build the Docker image	2026-12-10T15:09:08.5567099Z               "name": "henriquePonte",
+build	Build the Docker image	2026-12-10T15:09:08.5567573Z               "node_id": "U_kgDOBmsbFg",
+build	Build the Docker image	2026-12-10T15:09:08.5568244Z               "organizations_url": "https://api.github.com/users/henriquePonte/orgs",
+build	Build the Docker image	2026-12-10T15:09:08.5569205Z               "received_events_url": "https://api.github.com/users/henriquePonte/received_events",
+build	Build the Docker image	2026-12-10T15:09:08.5570135Z               "repos_url": "https://api.github.com/users/henriquePonte/repos",
+build	Build the Docker image	2026-12-10T15:09:08.5570793Z               "site_admin": false,
+build	Build the Docker image	2026-12-10T15:09:08.5571494Z               "starred_url": "https://api.github.com/users/henriquePonte/starred{/owner}{/repo}",
+build	Build the Docker image	2026-12-10T15:09:08.5572774Z               "subscriptions_url": "https://api.github.com/users/henriquePonte/subscriptions",
+build	Build the Docker image	2026-12-10T15:09:08.5573542Z               "type": "User",
+build	Build the Docker image	2026-12-10T15:09:08.5574052Z               "url": "https://api.github.com/users/henriquePonte",
+build	Build the Docker image	2026-12-10T15:09:08.5574649Z               "user_view_type": "public"
+build	Build the Docker image	2026-12-10T15:09:08.5575100Z             },
+build	Build the Docker image	2026-12-10T15:09:08.5575452Z             "private": false,
+build	Build the Docker image	2026-12-10T15:09:08.5575904Z             "pull_request_creation_policy": "all",
+build	Build the Docker image	2026-12-10T15:09:08.5576691Z             "pulls_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/pulls{/number}",
+build	Build the Docker image	2026-12-10T15:09:08.5577629Z             "pushed_at": 1796915189,
+build	Build the Docker image	2026-12-10T15:09:08.5578431Z             "releases_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/releases{/id}",
+build	Build the Docker image	2026-12-10T15:09:08.5579264Z             "size": 201826,
+build	Build the Docker image	2026-12-10T15:09:08.5579786Z             "ssh_url": "git@github.com:henriquePonte/LES-DevSecOps.git",
+build	Build the Docker image	2026-12-10T15:09:08.5580393Z             "stargazers": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5580793Z             "stargazers_count": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5581517Z             "stargazers_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/stargazers",
+build	Build the Docker image	2026-12-10T15:09:08.5582593Z             "statuses_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/statuses/{sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5583666Z             "subscribers_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/subscribers",
+build	Build the Docker image	2026-12-10T15:09:08.5584723Z             "subscription_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/subscription",
+build	Build the Docker image	2026-12-10T15:09:08.5585643Z             "svn_url": "https://github.com/henriquePonte/LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5586448Z             "tags_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/tags",
+build	Build the Docker image	2026-12-10T15:09:08.5587524Z             "teams_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/teams",
+build	Build the Docker image	2026-12-10T15:09:08.5588416Z             "topics": [],
+build	Build the Docker image	2026-12-10T15:09:08.5589111Z             "trees_url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps/git/trees{/sha}",
+build	Build the Docker image	2026-12-10T15:09:08.5589950Z             "updated_at": "2026-12-05T09:47:03Z",
+build	Build the Docker image	2026-12-10T15:09:08.5590629Z             "url": "https://api.github.com/repos/henriquePonte/LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5591300Z             "visibility": "public",
+build	Build the Docker image	2026-12-10T15:09:08.5591741Z             "watchers": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5592149Z             "watchers_count": 0,
+build	Build the Docker image	2026-12-10T15:09:08.5592618Z             "web_commit_signoff_required": false
+build	Build the Docker image	2026-12-10T15:09:08.5593093Z           },
+build	Build the Docker image	2026-12-10T15:09:08.5593422Z           "sender": {
+build	Build the Docker image	2026-12-10T15:09:08.5593993Z             "avatar_url": "https://avatars.githubusercontent.com/u/95412398?v=4",
+build	Build the Docker image	2026-12-10T15:09:08.5594918Z             "events_url": "https://api.github.com/users/leonardoflorido/events{/privacy}",
+build	Build the Docker image	2026-12-10T15:09:08.5595902Z             "followers_url": "https://api.github.com/users/leonardoflorido/followers",
+build	Build the Docker image	2026-12-10T15:09:08.5597117Z             "following_url": "https://api.github.com/users/leonardoflorido/following{/other_user}",
+build	Build the Docker image	2026-12-10T15:09:08.5598138Z             "gists_url": "https://api.github.com/users/leonardoflorido/gists{/gist_id}",
+build	Build the Docker image	2026-12-10T15:09:08.5598845Z             "gravatar_id": "",
+build	Build the Docker image	2026-12-10T15:09:08.5599352Z             "html_url": "https://github.com/leonardoflorido",
+build	Build the Docker image	2026-12-10T15:09:08.5599949Z             "id": 95412398,
+build	Build the Docker image	2026-12-10T15:09:08.5600347Z             "login": "leonardoflorido",
+build	Build the Docker image	2026-12-10T15:09:08.5600770Z             "node_id": "U_kgDOBa_grg",
+build	Build the Docker image	2026-12-10T15:09:08.5601435Z             "organizations_url": "https://api.github.com/users/leonardoflorido/orgs",
+build	Build the Docker image	2026-12-10T15:09:08.5602367Z             "received_events_url": "https://api.github.com/users/leonardoflorido/received_events",
+build	Build the Docker image	2026-12-10T15:09:08.5603467Z             "repos_url": "https://api.github.com/users/leonardoflorido/repos",
+build	Build the Docker image	2026-12-10T15:09:08.5604156Z             "site_admin": false,
+build	Build the Docker image	2026-12-10T15:09:08.5606031Z             "starred_url": "https://api.github.com/users/leonardoflorido/starred{/owner}{/repo}",
+build	Build the Docker image	2026-12-10T15:09:08.5607294Z             "subscriptions_url": "https://api.github.com/users/leonardoflorido/subscriptions",
+build	Build the Docker image	2026-12-10T15:09:08.5607861Z             "type": "User",
+build	Build the Docker image	2026-12-10T15:09:08.5608195Z             "url": "https://api.github.com/users/leonardoflorido",
+build	Build the Docker image	2026-12-10T15:09:08.5608554Z             "user_view_type": "public"
+build	Build the Docker image	2026-12-10T15:09:08.5608815Z           }
+build	Build the Docker image	2026-12-10T15:09:08.5609007Z         },
+build	Build the Docker image	2026-12-10T15:09:08.5609204Z         "github_job": "build",
+build	Build the Docker image	2026-12-10T15:09:08.5609455Z         "github_ref": "refs/heads/main",
+build	Build the Docker image	2026-12-10T15:09:08.5609728Z         "github_ref_name": "main",
+build	Build the Docker image	2026-12-10T15:09:08.5609987Z         "github_ref_protected": "false",
+build	Build the Docker image	2026-12-10T15:09:08.5610262Z         "github_ref_type": "branch",
+build	Build the Docker image	2026-12-10T15:09:08.5610576Z         "github_repository": "henriquePonte/LES-DevSecOps",
+build	Build the Docker image	2026-12-10T15:09:08.5610927Z         "github_repository_id": "1484515423",
+build	Build the Docker image	2026-12-10T15:09:08.5611266Z         "github_repository_owner": "henriquePonte",
+build	Build the Docker image	2026-12-10T15:09:08.5611591Z         "github_repository_owner_id": "107682582",
+build	Build the Docker image	2026-12-10T15:09:08.5611888Z         "github_run_attempt": "1",
+build	Build the Docker image	2026-12-10T15:09:08.5612148Z         "github_run_id": "48576070807",
+build	Build the Docker image	2026-12-10T15:09:08.5612416Z         "github_run_number": "1",
+build	Build the Docker image	2026-12-10T15:09:08.5612675Z         "github_runner_arch": "X64",
+build	Build the Docker image	2026-12-10T15:09:08.5613141Z         "github_runner_environment": "github-hosted",
+build	Build the Docker image	2026-12-10T15:09:08.5613465Z         "github_runner_image_os": "ubuntu26",
+build	Build the Docker image	2026-12-10T15:09:08.5613782Z         "github_runner_image_version": "20261129.15.1",
+build	Build the Docker image	2026-12-10T15:09:08.5614128Z         "github_runner_name": "GitHub Actions 1000000653",
+build	Build the Docker image	2026-12-10T15:09:08.5614439Z         "github_runner_os": "Linux",
+build	Build the Docker image	2026-12-10T15:09:08.5614812Z         "github_runner_tracking_id": "github_94b5d740-1b2a-403e-b43c-557a94d5de55",
+build	Build the Docker image	2026-12-10T15:09:08.5615418Z         "github_server_url": "https://github.com",
+build	Build the Docker image	2026-12-10T15:09:08.5615768Z         "github_triggering_actor": "leonardoflorido",
+build	Build the Docker image	2026-12-10T15:09:08.5616089Z         "github_workflow": "CI Pipeline",
+build	Build the Docker image	2026-12-10T15:09:08.5616577Z         "github_workflow_ref": "henriquePonte/LES-DevSecOps/.github/workflows/ci.yml@refs/heads/main",
+build	Build the Docker image	2026-12-10T15:09:08.5617560Z         "github_workflow_sha": "f92ce77535c88ec208c4981913eb8b218b6f8538",
+build	Build the Docker image	2026-12-10T15:09:08.5617934Z         "platform": "linux/amd64"
+build	Build the Docker image	2026-12-10T15:09:08.5618186Z       }
+build	Build the Docker image	2026-12-10T15:09:08.5618367Z     }
+build	Build the Docker image	2026-12-10T15:09:08.5618547Z   },
+build	Build the Docker image	2026-12-10T15:09:08.5619102Z   "buildx.build.ref": "builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0/builder-7781e086-4e10-4bc2-b5de-0f89db4b3db00/k2mzjov1fjvt4dr6lkqhc1mu8"
+build	Build the Docker image	2026-12-10T15:09:08.5619754Z }
+build	Build the Docker image	2026-12-10T15:09:08.5620247Z ##[endgroup]
+build	Post Build the Docker image	﻿2026-12-10T15:09:08.5729535Z Post job cleanup.
+build	Post Build the Docker image	2026-12-10T15:09:08.8191808Z ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-NkJEDJ
+build	Post Build the Docker image	2026-12-10T15:09:08.8198790Z (node:5298) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Build the Docker image	2026-12-10T15:09:08.8200715Z ##[endgroup]
+build	Post Build the Docker image	2026-12-10T15:09:08.8201619Z ##[group]Post cache
+build	Post Build the Docker image	2026-12-10T15:09:08.8202659Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Build the Docker image	2026-12-10T15:09:08.8203702Z State not set
+build	Post Build the Docker image	2026-12-10T15:09:08.8204814Z ##[endgroup]
+build	Post Set up Docker Buildx	﻿2026-12-10T15:09:08.8413323Z Post job cleanup.
+build	Post Set up Docker Buildx	2026-12-10T15:09:09.1290909Z ##[group]Removing builder
+build	Post Set up Docker Buildx	2026-12-10T15:09:09.1299374Z (node:5306) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build	Post Set up Docker Buildx	2026-12-10T15:09:09.1300724Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build	Post Set up Docker Buildx	2026-12-10T15:09:09.2876695Z [command]/usr/bin/docker buildx rm builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6921970Z builder-7781e086-4e10-4bc2-b5de-0f89db4b3db0 removed
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6982620Z ##[endgroup]
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6983366Z ##[group]Cleaning up certificates
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6985904Z ##[endgroup]
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6986707Z ##[group]Post cache
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6991201Z State not set
+build	Post Set up Docker Buildx	2026-12-10T15:09:19.6991980Z ##[endgroup]
+build	Post Checkout repository	﻿2026-12-10T15:09:19.7218639Z Post job cleanup.
+build	Post Checkout repository	2026-12-10T15:09:19.8290841Z [command]/usr/bin/git version
+build	Post Checkout repository	2026-12-10T15:09:19.8364004Z git version 2.56.1
+build	Post Checkout repository	2026-12-10T15:09:19.8417562Z Temporarily overriding HOME='/home/runner/work/_temp/e7133849-dca2-4fe6-93d4-b072fa5837fc' before making global git config changes
+build	Post Checkout repository	2026-12-10T15:09:19.8418796Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Checkout repository	2026-12-10T15:09:19.8424917Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/LES-DevSecOps/LES-DevSecOps
+build	Post Checkout repository	2026-12-10T15:09:19.8492023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Checkout repository	2026-12-10T15:09:19.8545462Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Checkout repository	2026-12-10T15:09:19.8968022Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Checkout repository	2026-12-10T15:09:19.9009349Z http.https://github.com/.extraheader
+build	Post Checkout repository	2026-12-10T15:09:19.9035131Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Checkout repository	2026-12-10T15:09:19.9099127Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Checkout repository	2026-12-10T15:09:19.9499579Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Checkout repository	2026-12-10T15:09:19.9545924Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-12-10T15:09:20.0085022Z Cleaning up orphan processes
+build	Complete job	2026-12-10T15:09:20.0540796Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, docker/build-push-action@v5, docker/setup-buildx-action@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
