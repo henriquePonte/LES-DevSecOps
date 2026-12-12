@@ -1,0 +1,22 @@
+# job build: Build and export image
+12:24:06 Run docker/build-push-action@v5
+12:24:06   context: .
+12:24:06   push: false
+12:24:06   tags: juice-shop-image:latest
+12:24:06   outputs: type=docker,dest=/tmp/juice-shop-image.tar
+12:25:58 #27 exporting to docker image format
+12:25:58 #27 exporting layers
+12:26:04 #27 exporting layers 5.9s done
+12:26:04 #27 exporting manifest sha256:66223461b497692d118b2e56af442b48340faa4204c2f987b512ce1432b9ce63 done
+12:26:04 #27 exporting config sha256:8bcc7e5aca289e40b358c8bb056b4802eb62a0e31c2069f2686bf6e97102e4ad done
+12:26:04 #27 sending tarball
+12:26:05 #27 sending tarball 0.4s done
+12:26:05 #27 DONE 6.3s
+
+# job build: Upload artifact
+12:26:05 Run actions/upload-artifact@v4
+12:26:05   name: juice-shop-image
+12:26:05   path: /tmp/juice-shop-image.tar
+12:26:05 With the provided path, there will be 1 file uploaded
+12:26:08 SHA256 digest of uploaded artifact zip is 5c852c39fd78a969ae572ed5a80eb20df99d5dfb33920bee205d773bf52e8a40
+12:26:09 Artifact juice-shop-image has been successfully uploaded! Final size is 122249538 bytes. Artifact ID is 16616666947

@@ -1,0 +1,57 @@
+# Report summary (header, OS row and the rows with findings; 0-finding npm packages omitted)
+Target                                                                              Type     Vulnerabilities  Secrets
+/tmp/juice-shop-image.tar (debian 13.8)                                             debian                 0        -
+juice-shop/node_modules/@fastify/busboy/package.json                                node-pkg               1        -
+juice-shop/node_modules/base64url/package.json                                      node-pkg               1        -
+juice-shop/node_modules/basic-ftp/package.json                                      node-pkg               1        -
+juice-shop/node_modules/body-parser/package.json                                    node-pkg               1        -
+juice-shop/node_modules/brace-expansion/package.json                                node-pkg               2        -
+juice-shop/node_modules/compression/package.json                                    node-pkg               1        -
+juice-shop/node_modules/crypto-js/package.json                                      node-pkg               2        -
+juice-shop/node_modules/engine.io/package.json                                      node-pkg               2        -
+juice-shop/node_modules/express-jwt/node_modules/jsonwebtoken/package.json          node-pkg               3        -
+juice-shop/node_modules/express-jwt/node_modules/moment/package.json                node-pkg               2        -
+juice-shop/node_modules/express-jwt/package.json                                    node-pkg               1        -
+juice-shop/node_modules/handlebars/package.json                                     node-pkg               2        -
+juice-shop/node_modules/js-yaml/package.json                                        node-pkg               2        -
+juice-shop/node_modules/jsonwebtoken/package.json                                   node-pkg               3        -
+juice-shop/node_modules/jws/package.json                                            node-pkg               2        -
+juice-shop/node_modules/marsdb/package.json                                         node-pkg               1        -
+juice-shop/node_modules/multer/package.json                                         node-pkg               1        -
+juice-shop/node_modules/proxy-addr/package.json                                     node-pkg               1        -
+juice-shop/node_modules/sanitize-html/node_modules/lodash/package.json              node-pkg               3        -
+juice-shop/node_modules/sanitize-html/package.json                                  node-pkg               1        -
+juice-shop/node_modules/sqlite3/node_modules/tar/package.json                       node-pkg              22        -
+juice-shop/node_modules/undici/package.json                                         node-pkg               5        -
+juice-shop/node_modules/ws/package.json                                             node-pkg               1        -
+/juice-shop/build/lib/insecurity.js                                                 text                   -        1
+/juice-shop/docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log   text                   -        1
+/juice-shop/infrastructure/terraform/networking.tf                                  text                   -        1
+/juice-shop/lib/insecurity.ts                                                       text                   -        1
+
+# Vulnerabilities
+Node.js (node-pkg)
+==================
+Total: 61 (HIGH: 51, CRITICAL: 10)
+
+# CRITICAL rows of the vulnerability table (one line each)
+crypto-js     CVE-2023-46233       fixed     3.3.0   4.2.0   crypto-js: PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times...
+crypto-js     CVE-2026-71851       fixed     3.3.0   4.0.0   crypto-js: crypto-js: Insufficient Entropy in Cryptographic Secret Generation via Vulnerable CryptoJS Dependency...
+handlebars    CVE-2026-106445      fixed     4.7.9   4.7.10  handlebars: Handlebars: JavaScript Injection via Own Property Check Bypass
+handlebars    CVE-2026-106446      fixed     4.7.9   4.7.10  handlebars: Handlebars: JavaScript Injection via AST Type Confusion in compile (Program.blockParams)
+jsonwebtoken  CVE-2015-9235        fixed     0.1.0   4.2.2   nodejs-jsonwebtoken: verification step bypass with an altered token
+jsonwebtoken  CVE-2015-9235        fixed     0.4.0   4.2.2   nodejs-jsonwebtoken: verification step bypass with an altered token
+lodash        CVE-2019-10744       fixed     2.4.2   4.17.12 nodejs-lodash: prototype pollution in defaultsDeep function leading to modifying properties
+marsdb        GHSA-5mrr-rgp6-x4gr  affected  0.6.11          Command Injection in marsdb
+proxy-addr    CVE-2026-90711       fixed     2.0.7   2.0.8   proxy-addr: proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet
+tar           CVE-2026-59873       fixed     6.2.1   7.5.19  tar: node-tar: Denial of Service via crafted gzip bomb
+
+# Secrets
+/juice-shop/build/lib/insecurity.js (secrets)
+  Total: 1 (HIGH: 1, CRITICAL: 0)   HIGH: AsymmetricPrivateKey (private-key)
+/juice-shop/docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log (secrets)
+  Total: 1 (HIGH: 0, CRITICAL: 1)   CRITICAL: AWS (aws-access-key-id)
+/juice-shop/infrastructure/terraform/networking.tf (secrets)
+  Total: 1 (HIGH: 1, CRITICAL: 0)   HIGH: AsymmetricPrivateKey (private-key)
+/juice-shop/lib/insecurity.ts (secrets)
+  Total: 1 (HIGH: 1, CRITICAL: 0)   HIGH: AsymmetricPrivateKey (private-key)
