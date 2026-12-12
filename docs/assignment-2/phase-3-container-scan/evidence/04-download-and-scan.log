@@ -1,0 +1,22 @@
+# job container-scan: Download artifact
+12:26:32 Run actions/download-artifact@v4
+12:26:32   name: juice-shop-image
+12:26:32   path: /tmp
+12:26:33 - juice-shop-image (ID: 16616666947, Size: 122249538, Expected Digest: sha256:5c852c39fd78a969ae572ed5a80eb20df99d5dfb33920bee205d773bf52e8a40)
+12:26:34 SHA256 digest of downloaded artifact is 5c852c39fd78a969ae572ed5a80eb20df99d5dfb33920bee205d773bf52e8a40
+12:26:34 Artifact download completed successfully.
+
+# job container-scan: Scan image with Trivy (report only)
+12:26:35 Run aquasecurity/trivy-action@v0.36.0
+12:26:35   input: /tmp/juice-shop-image.tar
+12:26:35   format: table
+12:26:35   severity: CRITICAL,HIGH
+12:26:35   exit-code: 0
+12:26:35   version: v0.70.0
+12:26:39 INFO [vulndb] Downloading artifact... repo="mirror.gcr.io/aquasec/trivy-db:2"
+12:26:45 INFO [vuln] Vulnerability scanning is enabled
+12:26:45 INFO [secret] Secret scanning is enabled
+12:26:50 INFO Detected OS family="debian" version="13.8"
+12:26:50 INFO [debian] Detecting vulnerabilities... os_version="13" pkg_num=14
+12:26:50 INFO Number of language-specific files num=1
+12:26:50 INFO [node-pkg] Detecting vulnerabilities...
