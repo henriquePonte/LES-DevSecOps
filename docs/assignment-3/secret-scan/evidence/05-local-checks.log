@@ -1,0 +1,15 @@
+# Local checks (not part of the pipeline), 23 December 2026, on the full local clone (24,000 commits).
+# Gitleaks 8.24.3: release binary for darwin/arm64, SHA-256 checked against the release checksums.
+# Gitleaks 8.28.0: the binary pre-commit built from tag v8.28.0 for the Exercise 1 hook.
+# The local scans ran before commit afe4ed2d4 existed, so CI scanned one commit more (no findings in it).
+
+# 1) Gitleaks 8.24.3 (the version gitleaks-action@v2 installs) against 8.28.0 (our pre-commit hook)
+$ gitleaks detect --redact --report-format=json        # 8.24.3
+21442 commits scanned.   leaks found: 218
+$ gitleaks detect --redact --report-format=json        # 8.28.0
+21422 commits scanned.   leaks found: 218
+# Per rule, both versions: aws-access-token 1, generic-api-key 158, jwt 53, private-key 6
+# Fingerprints only in 8.24.3: 0     only in 8.28.0: 0
+
+# 2) CI SARIF of run 51347450373 against the local 8.24.3 report (commit:file:rule:line)
+# CI 218   local 218   only in CI 0   only local 0

@@ -1,0 +1,29 @@
+# Run 51347450373 (workflow_dispatch), step Run Gitleaks
+13:46:14 [henriquePonte] is an individual user. No license key is required.
+13:46:14 Version to install: 8.24.3 (target directory: /tmp/gitleaks-8.24.3)
+13:46:15 event type: workflow_dispatch
+13:46:15 gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug
+[…] # .gitleaksignore entries from Exercise 1, applied in CI
+13:46:15 1:46PM DBG skipping finding: global fingerprint finding=REDACTED fingerprint=docs/assignment-1/evidence/secret-scanning/07-bypass-fresh-clone.log:aws-access-token:10
+13:46:15 1:46PM DBG skipping finding: global fingerprint finding=REDACTED fingerprint=docs/assignment-1/evidence/secret-scanning/08-bypass-no-verify.log:aws-access-token:3
+13:46:15 1:46PM DBG skipping finding: global fingerprint finding=REDACTED fingerprint=docs/assignment-1/evidence/secret-scanning/09-bypass-skip-env.log:aws-access-token:1
+13:46:15 1:46PM DBG skipping finding: global fingerprint finding=REDACTED fingerprint=docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log:aws-access-token:2
+[…] # one of the 218 findings (all values are REDACTED; author e-mail removed)
+13:46:15 Finding:     ...WS_ACCESS_KEY_ID = "REDACTED"`), then:
+13:46:15 Secret:      REDACTED
+13:46:15 RuleID:      aws-access-token
+13:46:15 Entropy:     3.984184
+13:46:15 File:        docs/assignment-1/exercise-01_plan_and_protect.md
+13:46:15 Line:        191
+13:46:15 Commit:      622aee1375c26959e2fdef525507ec5a71fa7c70
+13:46:15 Author:      Leonardo Flórido
+13:46:15 Email:       <removed>
+13:46:15 Date:        2026-12-05T17:18:43Z
+13:46:15 Fingerprint: 622aee1375c26959e2fdef525507ec5a71fa7c70:docs/assignment-1/exercise-01_plan_and_protect.md:aws-access-token:191
+13:46:15 Link:        https://github.com/henriquePonte/LES-DevSecOps/blob/622aee1375c26959e2fdef525507ec5a71fa7c70/docs/assignment-1/exercise-01_plan_and_protect.md?plain=1#L191
+[…]
+13:46:22 1:46PM INF 21443 commits scanned.
+13:46:22 1:46PM INF scanned ~72615624 bytes (72.62 MB) in 7.37s
+13:46:22 1:46PM WRN leaks found: 218
+13:46:23 Artifact gitleaks-results.sarif.zip successfully finalized. Artifact ID 17668364098
+13:46:23 ##[warning]🛑 Leaks detected, see job summary for details
