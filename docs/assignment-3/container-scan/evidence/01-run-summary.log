@@ -1,0 +1,15 @@
+# Run 51340498308 (CI Pipeline #18), event: pull_request, PR #9, commit 401e71b0c
+# Conclusion: FAILURE
+
+Job             Started (UTC)  Finished   Duration  Result
+build           13:11:14       13:13:48   2m 34s    success
+sast-scan       13:11:15       13:12:22   1m 07s    success
+sca-scan        13:11:14       13:11:46   0m 32s    failure
+container-scan  13:13:55       13:14:12   0m 17s    failure
+
+# Steps of container-scan (needs: build)
+ 1  Set up job                                    success
+ 2  Download artifact                             success
+ 3  Scan image with Trivy (security gate)         failure
+ 6  Post Scan image with Trivy (security gate)    success
+ 7  Complete job                                  success

@@ -1,0 +1,38 @@
+# job container-scan: Download artifact
+13:13:57 Run actions/download-artifact@v4
+13:13:57 with:
+13:13:57   name: juice-shop-image
+13:13:57   path: /tmp
+13:13:57   merge-multiple: false
+13:13:57   repository: henriquePonte/LES-DevSecOps
+13:13:57   run-id: 51340498308
+13:13:57 Downloading single artifact
+13:13:57 Preparing to download the following artifacts:
+13:13:57 - juice-shop-image (ID: 17665432764, Size: 127190954, Expected Digest: sha256:61955c3731207e1682214f77c5d3633c202b14987efe36b7828d8245adf0e395)
+13:13:57 Starting download of artifact to: /tmp
+13:13:59 SHA256 digest of downloaded artifact is 61955c3731207e1682214f77c5d3633c202b14987efe36b7828d8245adf0e395
+13:13:59 Artifact download completed successfully.
+
+# job container-scan: Scan image with Trivy (security gate), inputs
+13:13:59 Run aquasecurity/trivy-action@v0.36.0
+13:13:59 with:
+13:13:59   input: /tmp/juice-shop-image.tar
+13:13:59   format: table
+13:13:59   severity: CRITICAL
+13:13:59   ignore-unfixed: true
+13:13:59   exit-code: 1
+13:13:59   scan-type: image
+13:13:59   scan-ref: .
+13:13:59   vuln-type: os,library
+13:13:59   cache-dir: /home/runner/work/LES-DevSecOps/LES-DevSecOps/.cache/trivy
+13:13:59   list-all-pkgs: false
+13:13:59   version: v0.70.0
+[…]
+13:14:07 Running Trivy with options: trivy image .
+13:14:07 2026-12-23T13:14:07Z	INFO	[vuln] Vulnerability scanning is enabled
+13:14:07 2026-12-23T13:14:07Z	INFO	[secret] Secret scanning is enabled
+13:14:07 2026-12-23T13:14:07Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+13:14:07 2026-12-23T13:14:07Z	INFO	[secret] Please see https://trivy.dev/docs/v0.70/guide/scanner/secret#recommendation for faster secret detection
+13:14:10 2026-12-23T13:14:10Z	INFO	Detected OS	family="debian" version="13.8"
+13:14:10 2026-12-23T13:14:10Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=14
+13:14:10 2026-12-23T13:14:10Z	INFO	Number of language-specific files	num=1

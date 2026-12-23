@@ -1,0 +1,10 @@
+# Checked on 23 December 2026 with the GitHub REST API (gh api)
+$ gh api repos/aquasecurity/trivy-action/git/ref/tags/0.28.0
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/git/refs#get-a-reference","status":"404"}
+gh: Not Found (HTTP 404)
+
+$ gh api repos/aquasecurity/trivy-action/releases/tags/v0.36.0 --jq '{tag_name, published_at, immutable}'
+{"immutable":true,"published_at":"2026-04-22T09:39:33Z","tag_name":"v0.36.0"}
+
+$ gh api repos/aquasecurity/trivy-action/git/tags/$(gh api repos/aquasecurity/trivy-action/git/ref/tags/v0.36.0 --jq .object.sha) --jq .object.sha
+ed142fd0673e97e23eac54620cfb913e5ce36c25
