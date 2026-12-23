@@ -88,10 +88,14 @@ jobs:
           name: juice-shop-image
           path: /tmp
 
-      - name: Scan image with Trivy (report only)
+      # The brief pins trivy-action@0.28.0, but that tag no longer resolves:
+      # after the March 2026 compromise (GHSA-69fq-xp46-6x23), Aqua removed the
+      # unprefixed tags. v0.36.0 is an immutable release published after it.
+      - name: Scan image with Trivy (security gate)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           input: /tmp/juice-shop-image.tar
           format: table
-          severity: CRITICAL,HIGH
-          exit-code: '0'
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
