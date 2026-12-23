@@ -28,7 +28,7 @@ The job used Semgrep 1.190.0. It scanned 1,263 tracked files, ran 406 rules and 
 
 ![Semgrep scan summary showing 1,263 targets, 406 rules run and 88 findings](evidence/02-sast-results.png)
 
-Semgrep findings are static-analysis alerts that need triage. They indicate code patterns that may be risky; they do not, by themselves, confirm that a vulnerability is exploitable in this application. Semgrep labelled 88 findings as blocking in its output, but the workflow job remained successful because of `|| true`.
+Semgrep findings are static-analysis alerts that need triage. They indicate code patterns that may be risky; they do not, by themselves, confirm that a vulnerability is exploitable in this application. This run did not use `--error`, so findings alone would normally not make Semgrep return a non-zero exit code. The workflow job succeeded, and `|| true` would have masked any non-zero exit from Semgrep, including operational errors; however, the run #13 log reports that scanning completed successfully, and no operational Semgrep error was observed.
 
 ### Implications of `|| true`
 
@@ -82,3 +82,92 @@ The run log warned that the `node_modules` directories were absent beside both t
 The evidence directory contains captures for all eight requested items: the pipeline result, Semgrep summary, SARIF upload, Code Scanning alerts, Dependency-Check archive error, SCA artifact upload, pipeline artifacts and Dependency-Check report summary. The captures support the run outcomes and counts described above; the report HTML is also retained as `evidence/sca-report.html`.
 
 The Code Scanning capture is a partial view of the alert list, not an exhaustive review of all 88 findings. Dependency-Check limitations remain: both root and frontend `node_modules` directories were absent, the Sonatype OSS Index Analyzer was disabled because credentials were not configured, and some NPM Audit CVSS vector formats were unsupported. Results therefore require triage and may include false positives or miss issues.
+
+## Phase 2 — Option A: Enforcing SAST Security Gate
+
+### Configuration change
+
+In Phase 1, Semgrep ran in informational mode:
+
+```bash
+semgrep scan --config auto --sarif \
+  --output semgrep.sarif || true
+```
+
+For Option A, the command was changed to enforce ERROR-severity findings:
+
+```bash
+semgrep scan --config auto --severity ERROR \
+  --error --sarif --output semgrep.sarif
+```
+
+The `|| true` fallback was removed. The job permissions remained `contents: read`, `security-events: write` and `actions: read`. The SARIF upload step also remained unchanged, including `if: always()` and `github/codeql-action/upload-sarif@v3`, so it could run after a failing scan.
+
+### Comparison with the Phase 1 baselines
+
+| Run | Context | Semgrep findings | Rules run | Files analyzed | SAST result and SARIF |
+|---|---|---:|---:|---:|---|
+| [#18](https://github.com/henriquePonte/LES-DevSecOps/actions/runs/51340498308) | Integrated Phase 1 baseline; informational SAST | 88 | 406 | 1,263 | SAST success; SARIF upload success |
+| [#24](https://github.com/henriquePonte/LES-DevSecOps/actions/runs/51351166323) | Last run before Option A; informational SAST | 90 | 406 | 1,278 | SAST succeeded; SARIF upload succeeded |
+| [#25](https://github.com/henriquePonte/LES-DevSecOps/actions/runs/51353481586) | Option A, commit `791b7c07d642d9fb0b68417326a71a001ff71107` | 25 (all 25 blocking) | 119 | 1,278 | SAST failed with exit code 1; SARIF upload succeeded |
+
+These counts are not a like-for-like trend. Run #25 used `--severity ERROR`, which restricted the rules and results considered by the gate; the 25 findings are not evidence that the other findings from #24 were fixed. The scan log identifies Semgrep 1.190.0 and says the scan completed successfully.
+
+![Run 25 pipeline job results](evidence/09-option-a-pipeline-results.png)
+
+![Semgrep scan summary showing 25 blocking findings, 119 rules and 1,278 files](evidence/10-option-a-sast-results.png)
+
+![Semgrep command exit code 1](evidence/11-option-a-exit-code.png)
+
+The Semgrep command returned exit code 1 because the scan found 25 blocking ERROR findings. The log reports `Scan completed successfully`; this was a policy-gate failure, not an operational failure of Semgrep. Without `|| true`, an operational non-zero exit from Semgrep would also fail the job, so a failed job must be interpreted using the scanner log rather than assumed to be a finding-driven gate.
+
+### SARIF publication and Code Scanning alerts
+
+The upload step ran despite the failed scan, validated `semgrep.sarif`, and logged `Successfully uploaded results`. This confirms that the `if: always()` publication step worked for this run.
+
+![SARIF upload completed successfully after the SAST scan failed](evidence/12-option-a-sarif-upload.png)
+
+At the time of capture, GitHub Code Scanning filtered to open alerts on `main` showed 25 open and 67 closed alerts. The 25 open alerts were attributed to Semgrep OSS, marked `Error`, and matched the run's 25 findings. The 67 closed alerts are the repository's current closed-alert count; that count alone does not establish that the associated code was corrected. Individual alert histories and code changes would need to be reviewed before claiming remediation.
+
+![GitHub Code Scanning alert list for main](evidence/13-option-a-code-scanning.png)
+
+The 25 open alerts were distributed across eight rules:
+
+| Rule ID | Count | Observed context |
+|---|---:|---|
+| `yaml.github-actions.security.run-shell-injection.run-shell-injection` | 7 | GitHub Actions workflow `run` commands |
+| `javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection` | 6 | Application routes and challenge codefix files |
+| `generic.secrets.security.detected-aws-access-key-id-value.detected-aws-access-key-id-value` | 5 | Documentation and secret-scanning evidence |
+| `generic.secrets.security.detected-jwt-token.detected-jwt-token` | 3 | Frontend test files |
+| `javascript.lang.security.audit.code-string-concat.code-string-concat` | 1 | User profile route |
+| `javascript.express.security.audit.remote-property-injection.remote-property-injection` | 1 | Current-user route |
+| `generic.secrets.security.detected-generic-secret.detected-generic-secret` | 1 | Static user data |
+| `yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell` | 1 | GitHub Actions workflow |
+| **Total** | **25** | **8 rules** |
+
+These are static-analysis findings, not individually confirmed exploitable vulnerabilities or proof that detected strings are active credentials. The alert list labels some results as `Test` or `Documentation`; those contexts, along with Juice Shop's intentionally vulnerable training code and challenge fixtures, require triage rather than automatic remediation.
+
+### Other job outcomes in run #25
+
+| Job | Result | Duration | Relevant evidence |
+|---|---|---:|---|
+| `build` | Success | 2m 27s | The image was built and uploaded. |
+| `sast-scan` | Failed by design | 35s | Semgrep returned exit code 1 for 25 blocking ERROR findings; SARIF still uploaded. |
+| `sca-scan` | Failed during Dependency-Check archive analysis | 36s | The log reported ZIP path-traversal entries and an encrypted ZIP entry. The HTML report was generated and the `sca-report` artifact uploaded. |
+| `secret-scan` | Success | 10s | Gitleaks passed. |
+| `container-scan` | Failed at the Trivy security gate | 21s | Trivy reported 9 CRITICAL Node.js dependency vulnerabilities and 1 CRITICAL AWS access-key-ID pattern in a repository evidence log. |
+
+The SCA failure is distinct from the intentional SAST and Trivy gate failures. Dependency-Check logged archive-analysis errors, including entries that would extract outside the target directory and an encrypted ZIP entry it could not process. Its report artifact was nevertheless uploaded. The job also warned that `node_modules` was absent at the repository root and in `frontend/`; this limits installed-package analysis. These scanner/input-analysis errors should not be described as security-gate findings.
+
+### Security-gate trade-offs and limitations
+
+Enforcing the gate can prevent a change with ERROR findings from passing the workflow, make high-severity alerts visible in CI, and preserve SARIF results for investigation even when the scan fails. It also makes CI status meaningful as a release control only when findings are actively triaged and the rule set is understood.
+
+The gate has trade-offs:
+
+- `--severity ERROR` excludes rules and findings assigned lower severities. A green SAST job therefore does not prove that the code has no security issues.
+- Semgrep severity is a rule classification, not a determination that each finding is exploitable. False positives and intentional training examples can block builds and require review.
+- Findings in tests, documentation, challenge codefixes and workflow files can create noise or identify intentionally retained examples; they still need a context-aware decision.
+- In this run, Semgrep scanned tracked files and reported 4 files skipped for exceeding 1 MB and 163 files matching `.semgrepignore` patterns. The scan did not cover those skipped files.
+- Removing `|| true` exposes both policy failures and operational Semgrep failures as a non-zero job result. Logs must be checked to distinguish them; run #25 explicitly completed the scan and failed because of findings.
+- The Phase 1 run #13 configuration could have hidden operational Semgrep errors because it used `|| true`; however, no operational Semgrep error was observed in that execution. Informational mode should rely on the scanner's normal finding behavior rather than using `|| true` as an unconditional success fallback.
