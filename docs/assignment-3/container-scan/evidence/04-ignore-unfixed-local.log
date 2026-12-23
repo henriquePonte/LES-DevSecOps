@@ -1,0 +1,29 @@
+# Trivy 0.70.0, aquasec/trivy@sha256:be1190afcb28…, image artifact of run 51340498308
+# Vulnerability DB updated 2026-12-23 07:13:21 UTC; all runs use the same DB (--skip-db-update)
+
+# 1) same options as the pipeline gate
+$ trivy image --input juice-shop-image.tar --severity CRITICAL --ignore-unfixed --exit-code 1
+Total: 9 (CRITICAL: 9)
+Total: 1 (CRITICAL: 1)
+$ echo $?
+1
+
+# 2) same, without --ignore-unfixed
+$ trivy image --input juice-shop-image.tar --severity CRITICAL --exit-code 1
+Total: 10 (CRITICAL: 10)
+Total: 1 (CRITICAL: 1)
+# the only extra row:
+│ marsdb (package.json)       │ GHSA-5mrr-rgp6-x4gr │          │ affected │ 0.6.11            │               │ Command Injection in marsdb                                 │
+$ echo $?
+1
+
+# 3) fix status of every vulnerability in the image (--format json, no filters)
+Severity    All  fixed  no fix   (vulnerabilities only, all severities)
+CRITICAL     10      9       1
+HIGH         53     52       1
+MEDIUM       79     49      30
+LOW          18      6      12
+UNKNOWN       1      0       1
+Total       161    116      45
+  debian     42      0      42
+  node-pkg  119    116       3
