@@ -1,0 +1,19 @@
+# Gitleaks findings of run 51347450373 (workflow_dispatch, full history): 218
+# Classified by file; values are REDACTED in the SARIF artifact
+
+  Category                                      Findings  Rules
+A Test code and fixtures                             189  generic-api-key 135, jwt 53, private-key 1
+B Seed data: passwords of fake user accounts          11  generic-api-key 11
+C Hard-coded keys/passwords in app/infra code         12  generic-api-key 7, private-key 5
+D False positives (not secrets)                        4  generic-api-key 4
+E Third-party service token, not in HEAD               1  generic-api-key 1
+F Our fake AWS key (Exercise 1 statement)              1  aws-access-token 1
+  Total                                              218
+
+# Files per category (findings)
+A: test/api 92, test/server 30, test/api-supertest 27, frontend *.spec.ts 18, test/e2e 11, cypress/integration 8, test/cypress 2, test/files 1
+B: data/data/users.json 1, data/datacreator.js 2, data/static/users.yml 8
+C: infrastructure/terraform/networking.tf 1, lib/insecurity.js 2, routes/login.js 5, routes/login.ts 1, server.js 1, terraform/networking.tf 2
+D: frontend/src/app/faucet/faucet.component.ts 1, frontend/src/app/manage-passkeys/passkey-providers.ts 3
+E: .travis.yml 1
+F: docs/assignment-1/exercise-01_plan_and_protect.md 1

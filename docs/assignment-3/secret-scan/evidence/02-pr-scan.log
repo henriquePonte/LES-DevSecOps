@@ -1,0 +1,9 @@
+# Run 51347453017 (pull_request), step Run Gitleaks
+13:46:15 [henriquePonte] is an individual user. No license key is required.
+13:46:15 Version to install: 8.24.3 (target directory: /tmp/gitleaks-8.24.3)
+13:46:16 event type: pull_request
+13:46:17 gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent afe4ed2d42321a4c2d9e8331c65396d73a2e59c1^..afe4ed2d42321a4c2d9e8331c65396d73a2e59c1
+13:46:17 1:46PM INF 1 commits scanned.
+13:46:17 1:46PM INF scanned ~300 bytes (300 bytes) in 114ms
+13:46:17 1:46PM INF no leaks found
+13:46:18 ✅ No leaks detected
