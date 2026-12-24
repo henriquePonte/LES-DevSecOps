@@ -1,0 +1,49 @@
+# Run 51361691234 (CI Pipeline #27), event: push, branch: main, commit deb4729fb
+# Merge of PR #11. Latest run on main, with all Phase 1 and Phase 2 changes. Conclusion: FAILURE
+
+Job             Started (UTC)  Finished  Result   Failed step
+build           14:54:47       14:57:28  success  
+container-scan  14:57:34       14:58:00  failure  Scan image with Trivy (security gate)
+sast-scan       14:54:43       14:55:19  failure  Run Semgrep SAST scan
+sca-scan        14:54:42       14:55:14  failure  Run OWASP Dependency-Check
+secret-scan     14:54:42       14:54:55  success  
+
+# sast-scan (Semgrep)
+2026-12-23T14:55:08Z  ✅ Scan completed successfully.
+2026-12-23T14:55:08Z   • Findings: 25 (25 blocking)
+2026-12-23T14:55:08Z   • Rules run: 119
+2026-12-23T14:55:08Z   • Targets scanned: 1278
+2026-12-23T14:55:09Z  ##[error]Process completed with exit code 1.
+2026-12-23T14:55:11Z  Successfully uploaded results
+
+# container-scan (Trivy)
+2026-12-23T14:57:44Z    severity: CRITICAL
+2026-12-23T14:57:44Z    ignore-unfixed: true
+2026-12-23T14:57:44Z    exit-code: 1
+2026-12-23T14:57:57Z  Total: 9 (CRITICAL: 9)
+2026-12-23T14:57:57Z  │ crypto-js (package.json)    │ CVE-2023-46233  │ CRITICAL │ fixed  │ 3.3.0             │ 4.2.0         │ crypto-js: PBKDF2 1,000 times weaker than specified in 1993 │
+2026-12-23T14:57:57Z  │                             │ CVE-2026-71851  │          │        │                   │ 4.0.0         │ crypto-js: crypto-js: Insufficient Entropy in Cryptographic │
+2026-12-23T14:57:57Z  │ handlebars (package.json)   │ CVE-2026-106445 │          │        │ 4.7.9             │ 4.7.10        │ handlebars: Handlebars: JavaScript Injection via Own        │
+2026-12-23T14:57:57Z  │                             │ CVE-2026-106446 │          │        │                   │               │ handlebars: Handlebars: JavaScript Injection via AST Type   │
+2026-12-23T14:57:57Z  │ jsonwebtoken (package.json) │ CVE-2015-9235   │          │        │ 0.1.0             │ 4.2.2         │ nodejs-jsonwebtoken: verification step bypass with an       │
+2026-12-23T14:57:57Z  │ lodash (package.json)       │ CVE-2019-10744  │          │        │ 2.4.2             │ 4.17.12       │ nodejs-lodash: prototype pollution in defaultsDeep function │
+2026-12-23T14:57:57Z  │ proxy-addr (package.json)   │ CVE-2026-90711  │          │        │ 2.0.7             │ 2.0.8         │ proxy-addr: proxy-addr vulnerable to IP spoofing via        │
+2026-12-23T14:57:57Z  │ tar (package.json)          │ CVE-2026-59873  │          │        │ 6.2.1             │ 7.5.19        │ tar: node-tar: Denial of Service via crafted gzip bomb      │
+2026-12-23T14:57:57Z  Total: 1 (CRITICAL: 1)
+2026-12-23T14:57:57Z  CRITICAL: AWS (aws-access-key-id)
+2026-12-23T14:57:57Z  ##[error]Process completed with exit code 1.
+
+# sca-scan (Dependency-Check)
+2026-12-23T14:55:04Z    args: --disableYarnAudit
+2026-12-23T14:55:06Z  [ERROR] Exception extracting archive 'videoExploit.zip'.
+2026-12-23T14:55:06Z  [ERROR] Exception extracting archive 'passwordProtected.zip'.
+2026-12-23T14:55:06Z  [ERROR] Exception extracting archive 'arbitraryFileWrite.zip'.
+2026-12-23T14:55:11Z  [ERROR] Archive contains a file (../../frontend/dist/frontend/assets/public/videos/owasp_promo.vtt) that would be extracted outside of the target directory.
+2026-12-23T14:55:11Z  [ERROR] Archive contains a file (../../ftp/legal.md) that would be extracted outside of the target directory.
+2026-12-23T14:55:11Z  [ERROR] java.util.zip.ZipException: encrypted ZIP entry not supported
+2026-12-23T14:55:12Z  Artifact sca-report.zip successfully finalized. Artifact ID 17674721967
+
+# secret-scan (Gitleaks)
+2026-12-23T14:54:52Z  gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 1ad13c12ea9b639c93939c06506d9fa72f013bfb^..deb4729fbcc4f0a931bc6876e9390ef9ef075c18
+2026-12-23T14:54:52Z  2:54PM INF 0 commits scanned.
+2026-12-23T14:54:53Z  ✅ No leaks detected

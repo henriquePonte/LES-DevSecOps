@@ -58,6 +58,23 @@ The existing Dependency-Check configuration was retained. The job added an `acti
 
 Dependency-Check 13.1.0 scanned 57 dependencies and reported 44 vulnerable dependencies, 135 vulnerabilities and 0 suppressed findings. Of the 44 vulnerable dependencies, the report lists the highest severity per dependency as CRITICAL for 8, HIGH for 20, MEDIUM for 13, MODERATE for 2 and LOW for 1. Examples listed as CRITICAL include `jsonwebtoken` 0.4.0 (4 vulnerability records), `marsdb` 0.6.11 (1) and `vite` 8.3.0 (7).
 
+#### Critical dependencies and their potential impact
+
+The table lists the eight dependencies whose highest severity is CRITICAL. The impact comes from the advisories in [sca-report.html](evidence/sca-report.html). The last column is our own reading of the repository, not a test of the exploit.
+
+| Dependency | Main advisory | Potential impact | Relevance in Juice Shop |
+|---|---|---|---|
+| `jsonwebtoken` 0.4.0 | CVE-2015-9235 | An attacker can bypass token verification and forge a login token for any user | High. Direct dependency, pinned on purpose for the JWT challenges |
+| `marsdb` 0.6.11 | GHSA-5mrr-rgp6-x4gr | Code execution on the server through `$where` queries. No fix is available | High. `routes/showProductReviews.ts` and `routes/trackOrder.ts` build `$where` queries from request parameters |
+| `handlebars` 4.7.9 | CVE-2026-106445, CVE-2026-106446 | Code execution on the server if an attacker controls a template | Lower. Used through `hbs` for the data erasure pages, with template files stored in the repository |
+| `lodash` 2.4.2 | CVE-2019-10744 | Prototype pollution: an attacker can add or change properties on all objects and alter how the application behaves | Not confirmed. Used only inside `sanitize-html` 1.4.2 |
+| `crypto-js` 3.3.0 | CVE-2023-46233, CVE-2026-71851 | Weak key derivation and predictable random values make encrypted data easier to break | Lower. Used only through `pdfkit`, which creates the order PDF |
+| `proxy-addr` 2.0.7 | CVE-2026-90711 | An attacker can spoof the client IP address | Lower. It needs a trusted subnet written as an IPv4-mapped IPv6 address, which `server.ts` does not configure |
+| `cross-spawn` 7.0.6 | GHSA-ghv9-86vm-4v8m | Command injection when running batch files on Windows | None in the container, which runs Linux. Development dependency |
+| `vite` 8.3.0 | CVE-2026-140097 | Code execution if the development server is exposed to the network | None in the container. Used only to build and test the frontend |
+
+The HIGH findings follow the same pattern. `sanitize-html` 1.4.2 allows cross-site scripting, `express-jwt` 0.1.3 allows an authorisation bypass, and `body-parser`, `multer`, `engine.io` and `ws` have denial-of-service flaws. The most urgent upgrades in a real project would be `jsonwebtoken`, `express-jwt` and `sanitize-html`, and `marsdb` would have to be replaced.
+
 These are findings from matching dependency versions to vulnerability data, not confirmation that all 135 are exploitable in Juice Shop. Applicability depends on how the affected component is used and whether the vulnerable code path can be reached.
 
 Dependency-Check failed after reporting three archive-analysis errors:
