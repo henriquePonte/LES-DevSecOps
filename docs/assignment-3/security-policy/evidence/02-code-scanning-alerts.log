@@ -1,0 +1,61 @@
+# GitHub Code Scanning alerts of henriquePonte/LES-DevSecOps, read with the GitHub API on 24 December 2026
+
+# Open alerts: 25 (the ERROR findings that block the build, commit deb4729fb)
+error    code-string-concat                   routes/userProfile.ts:65
+error    detected-aws-access-key-id-value     docs/assignment-1/evidence/secret-scanning/03-fake-secret-blocked.log:2
+error    detected-aws-access-key-id-value     docs/assignment-1/evidence/secret-scanning/07-bypass-fresh-clone.log:10
+error    detected-aws-access-key-id-value     docs/assignment-1/evidence/secret-scanning/08-bypass-no-verify.log:3
+error    detected-aws-access-key-id-value     docs/assignment-1/evidence/secret-scanning/09-bypass-skip-env.log:1
+error    detected-aws-access-key-id-value     docs/assignment-1/exercise-01_plan_and_protect.md:191
+error    detected-generic-secret              data/static/users.yml:151
+error    detected-jwt-token                   frontend/src/app/app.guard.spec.ts:46
+error    detected-jwt-token                   frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:72
+error    detected-jwt-token                   frontend/src/app/last-login-ip/last-login-ip.component.spec.ts:78
+error    express-sequelize-injection          data/static/codefixes/dbSchemaChallenge_1.ts:5
+error    express-sequelize-injection          data/static/codefixes/dbSchemaChallenge_3.ts:11
+error    express-sequelize-injection          data/static/codefixes/unionSqlInjectionChallenge_1.ts:6
+error    express-sequelize-injection          data/static/codefixes/unionSqlInjectionChallenge_3.ts:10
+error    express-sequelize-injection          routes/login.ts:34
+error    express-sequelize-injection          routes/search.ts:23
+error    gha-curl-pipe-shell                  .github/workflows/juice-shop-ci.yml:352
+error    remote-property-injection            routes/currentUser.ts:31
+error    run-shell-injection                  .github/workflows/update-challenges-ebook.yml:23
+error    run-shell-injection                  .github/workflows/update-challenges-ebook.yml:28
+error    run-shell-injection                  .github/workflows/update-challenges-www-legacy.yml:27
+error    run-shell-injection                  .github/workflows/update-challenges-www-legacy.yml:36
+error    run-shell-injection                  .github/workflows/update-challenges-www.yml:28
+error    run-shell-injection                  .github/workflows/update-challenges-www.yml:37
+error    run-shell-injection                  .github/workflows/update-challenges-www.yml:46
+
+# Closed alerts: 67, by severity and closing time (UTC)
+   3 note	2026-12-23T14:16:08Z
+   1 warning	2026-12-23T14:04:47Z
+   1 warning	2026-12-23T14:05:20Z
+  62 warning	2026-12-23T14:16:08Z
+# Run #25 (commit 791b7c07d) was the first run with --severity ERROR. That commit changed only .github/workflows/ci.yml.
+
+# Closed alerts by rule
+   2 note	detect-replaceall-sanitization
+   1 note	unsafe-formatstring
+   2 warning	aws-cloudwatch-log-group-unencrypted
+   5 warning	aws-elb-access-logs-not-enabled
+   5 warning	aws-subnet-has-public-ip-address
+   3 warning	detect-non-literal-regexp
+   2 warning	eval-detected
+   5 warning	express-check-directory-listing
+   1 warning	express-open-redirect
+   4 warning	express-res-sendfile
+  25 warning	github-actions-mutable-action-tag
+   2 warning	hardcoded-hmac-key
+   1 warning	hardcoded-jwt-secret
+   5 warning	insecure-load-balancer-tls-version
+   1 warning	path-join-resolve-traversal
+   1 warning	prototype-pollution-loop
+   1 warning	template-explicit-unescape
+   1 warning	unknown-value-with-script-tag
+
+# Closed alerts related to XSS
+warning	template-explicit-unescape	views/promotionVideo.pug:75
+warning	unknown-value-with-script-tag	routes/videoHandler.ts:71
+note	detect-replaceall-sanitization	data/static/codefixes/restfulXssChallenge_2.ts:48
+note	detect-replaceall-sanitization	data/static/codefixes/restfulXssChallenge_2.ts:48
